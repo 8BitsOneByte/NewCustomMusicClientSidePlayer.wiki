@@ -2,7 +2,7 @@ There are 2 commands that can be used to create, delete, modify and play playlis
 There are 4 subcommands:  
 I. Create Command  
 ```text
-/playtacks create <name>
+/playtracks create <name>
 ```  
 Used to create a playlist that doesn't exist yet.  
 Arguments:  
