@@ -42,7 +42,7 @@ Required argument. Name of the playlist you want to play, must exists and only c
 [loop]
 Optional argument. Whether you want to play this playlist with loop mode on. Accepted values: true, false. Default is false.  
 [start index]  
-Optional argument. The index of the song you want to start with. Index starts with 1, you can only choose from 1- the total nmber of tracks in your playlist. Deafult is 1.  
+Optional argument. The index of the song you want to start with. Index starts with 1, you can only choose from 1 to the total number of tracks in your playlist. Deafult is 1.  
 ```
 Example:  
 <img width="854" height="480" alt="2026-05-21_19 21 06" src="https://github.com/user-attachments/assets/b6521b85-4ca4-43c1-bcd9-cce258cc7a51" />
