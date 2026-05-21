@@ -1,6 +1,6 @@
 Welcome to the NewCustomMusicClientSidePlayer wiki!  
   
-Custom Music Client-Side Player is a client-side Minecraft mod that lets you play, organize, and manage custom music from resource packs directly in-game.  
+New Custom Music Client-Side Player is a client-side Minecraft mod that lets you play, organize, and manage custom music from resource packs directly in-game.  
 
 You can check and modify this mod's all hotkeys in minecraft settings-control-key binds:
 <img width="854" height="480" alt="image" src="https://github.com/user-attachments/assets/b6aae9e6-74b4-48da-9582-8febefd695b8" />  
