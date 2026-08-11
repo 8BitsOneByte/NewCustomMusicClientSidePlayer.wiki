@@ -58,6 +58,6 @@ See [Single Track Mode](SingleTrack-Mode#144-beta2-track-name-tools), [Playlist 
 
 - [Download on Modrinth](https://modrinth.com/mod/new-custom-music-client-side-player)
 - [Source code](https://github.com/8BitsOneByte/NewCustomMusicClientSidePlayer)
-- [Detailed development history](https://github.com/8BitsOneByte/NewCustomMusicClientSidePlayer/blob/master/DEVELOPMENT_HISTORY.md)
+- [Detailed development history](https://github.com/8BitsOneByte/NewCustomMusicClientSidePlayer/blob/main/DEVELOPMENT_HISTORY.md)
 - [Report a bug](https://github.com/8BitsOneByte/NewCustomMusicClientSidePlayer/issues)
-- [MIT License](https://github.com/8BitsOneByte/NewCustomMusicClientSidePlayer/blob/master/LICENSE.txt)
+- [MIT License](https://github.com/8BitsOneByte/NewCustomMusicClientSidePlayer/blob/main/LICENSE.txt)
