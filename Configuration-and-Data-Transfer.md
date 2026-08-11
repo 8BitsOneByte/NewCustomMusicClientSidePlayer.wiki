@@ -1,6 +1,6 @@
 # Configuration and Data Transfer
 
-Open the mod menu with **Z**, choose **Mod Configs**, and adjust the settings for the installed version. Settings changed on this screen are drafts until you choose **Apply**. **Back** or Esc discards unapplied changes, and **Done** becomes available only when there are no pending changes.
+Open the mod menu with **Z**, choose **Mod Configs**, and adjust the settings for the installed version. Settings changed on this screen are drafts until you choose **Apply**, and **Done** becomes available only when there are no pending changes. In stable 1.4.3, **Back** or Esc discards a draft directly; 1.4.4-beta2 adds the warning described below.
 
 ## Stable 1.4.3 settings
 
@@ -40,7 +40,7 @@ The success toast reports the number of playlists imported. Importing a transfer
 
 ## File-dialog requirement
 
-Configuration, playlist, and Beta track-name transfers use the operating system's native file picker.
+Configuration, playlist, and 1.4.4-beta2 track-name transfers use the operating system's native file picker.
 
 > [!IMPORTANT]
 > Disable Minecraft fullscreen mode before using Import or Export. The buttons are disabled in fullscreen and explain the requirement when hovered.
@@ -68,11 +68,23 @@ Transfer `.txt` files are portable exports chosen by the user. They are not the 
 
 Before manually editing or replacing live JSON data, close Minecraft and keep a backup. The mod may keep data in memory and write it again later.
 
-## 1.4.4 Beta
+## 1.4.4-beta2
 
 > [!WARNING]
-> **Beta features — 1.4.4 Beta**
+> **Beta features — 1.4.4-beta2**
 > These features are still under development. They may be unstable, change significantly, or be removed in a future release.
+
+### Unapplied-changes warning
+
+When the configuration draft differs from the applied settings, **Back** or Esc opens a warning instead of immediately losing the draft:
+
+- the warning lists only the settings that would be discarded and shows each applied value changing to its draft value;
+- **Keep Editing** is the initially focused action and returns to the same draft;
+- **Discard Changes** confirms the choice immediately and leaves without applying the draft;
+- Esc cannot discard during the first three seconds on the warning screen;
+- after the countdown finishes, pressing Esc discards the draft directly instead of returning to the editor.
+
+Leaving a clean configuration screen does not show this warning.
 
 ### Playback Volume setting
 
@@ -87,7 +99,7 @@ The slider changes the draft. Choose **Apply** to save it. Shortcut changes upda
 
 ### Silent volume migration
 
-On the first 1.4.4 Beta launch, the mod silently moves the legacy playback-volume value into `config.json`:
+On the first 1.4.4-beta2 launch, the mod silently moves the legacy playback-volume value into `config.json`:
 
 1. If `config.json` lacks `playbackVolumePercent`, a valid value is read from `playback_volume.json`.
 2. The value is clamped to 0–100 and written into the main configuration.
@@ -96,15 +108,17 @@ On the first 1.4.4 Beta launch, the mod silently moves the legacy playback-volum
 
 No migration screen or toast is shown. Migration is best-effort: if rewriting or renaming fails, the successfully loaded in-memory settings remain usable and the mod does not intentionally discard the legacy source.
 
+An existing valid `playbackVolumePercent` in `config.json` remains authoritative; the legacy file is used as the source only when the main configuration lacks that field.
+
 The Beta loader also fills missing known fields in an existing `config.json` with their current defaults. Valid existing fields and unknown future fields are preserved.
 
 ### Configuration-import warning labels
 
 Skipped configuration fields are displayed using the active Minecraft language where the mod has a reliable setting label, rather than exposing internal JSON field names.
 
-### Track-name transfer (Beta)
+### Track-name transfer
 
-Import and export controls appear in [Single Track Mode](SingleTrack-Mode#144-beta-track-name-tools).
+Import and export controls appear in [Single Track Mode](SingleTrack-Mode#144-beta2-track-name-tools).
 
 Unreadable, empty, malformed, or wrong-mod files stop without changing local names. A file containing no compatible mappings also stops at an error screen.
 

@@ -19,7 +19,21 @@ The playlist screen lets you:
 - move playlists up or down in the saved order;
 - import or export playlists.
 
-In the graphical create and rename screens, playlist names are trimmed, must contain 1–50 characters, and cannot match another playlist name when letter case is ignored. Spaces, Unicode characters, punctuation, and underscores are accepted. Commands identify existing playlists by their exact saved spelling, so using command suggestions is recommended.
+In stable 1.4.3, graphical playlist names are trimmed, must contain 1–50 characters, and cannot match another playlist name when letter case is ignored. Spaces, Unicode characters, punctuation, and underscores are accepted. Commands identify existing playlists by their exact saved spelling, so using command suggestions is recommended.
+
+## 1.4.4-beta2: case-sensitive playlist names
+
+> [!WARNING]
+> **Beta behavior — 1.4.4-beta2**
+> This behavior is still under development. It may change significantly or be removed in a future release.
+
+Graphical create and rename screens now compare playlist names exactly and case-sensitively, matching command and storage behavior:
+
+- names such as `TEST` and `test` can coexist;
+- a rename that changes only letter case is allowed unless another playlist already has that exact target spelling;
+- leaving the name exactly unchanged is still rejected as not being a rename;
+- playlist import treats only an exact name collision as occupied and keeps its existing automatic numeric-suffix behavior for that collision;
+- a case-only difference no longer causes an imported playlist to be renamed automatically.
 
 ## Edit tracks
 

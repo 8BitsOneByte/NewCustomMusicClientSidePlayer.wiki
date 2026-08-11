@@ -18,7 +18,7 @@ The mod lists registered sound events, not every raw `.ogg` file. See [Resource 
 
 - Enter a world first; playback requires an active client world and player.
 - Make sure Minecraft's Master Volume is above zero.
-- Raise the mod's playback volume with **Up Arrow**. In 1.4.4 Beta, also check the Playback Volume slider.
+- Raise the mod's playback volume with **Up Arrow**. In 1.4.4-beta2, also check the Playback Volume slider.
 - Verify that the sound event still exists and resolves to a playable sound.
 - If the pack was edited, reload resources and select the event again.
 - Try the original event ID with `/cplaysound "namespace:path"` to rule out an ambiguous custom display name.
@@ -67,15 +67,17 @@ Warnings mean at least some content is recoverable. Read the listed categories b
 - compatible content is imported;
 - skipped content keeps its current local value or is omitted, depending on the transfer type;
 - playlist name collisions may be renamed automatically;
-- track-name replacements in 1.4.4 Beta are shown before they overwrite a local custom name.
+- track-name replacements in 1.4.4-beta2 are shown before they overwrite a local custom name.
 
 An error such as **Invalid File**, **Could Not Read**, or **No Importable Content Found** stops the operation without applying a partial preview.
 
 ## Configuration changes do not take effect
 
-Choose **Apply** after changing settings or importing a configuration. The screen keeps changes as a draft until Apply successfully saves them. Back or Esc discards the draft.
+Choose **Apply** after changing settings or importing a configuration. The screen keeps changes as a draft until Apply successfully saves them.
 
-Stable 1.4.3 may load defaults for fields missing from an older `config.json` without immediately rewriting the file. 1.4.4 Beta fills missing known fields during its silent configuration migration where writing succeeds.
+In stable 1.4.3, Back or Esc discards the draft directly. In 1.4.4-beta2, either action opens an unapplied-changes warning when the draft is dirty. Choose **Keep Editing** to return to the same draft or **Discard Changes** to leave immediately. Esc is intentionally ignored for the first three seconds on the warning screen; after the countdown finishes, pressing Esc discards the draft.
+
+Stable 1.4.3 may load defaults for fields missing from an older `config.json` without immediately rewriting the file. 1.4.4-beta2 fills missing known fields during its silent configuration migration where writing succeeds.
 
 ## Update information is missing
 

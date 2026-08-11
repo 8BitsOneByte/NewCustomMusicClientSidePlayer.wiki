@@ -16,6 +16,11 @@ Arguments in angle brackets are required. Arguments in square brackets are optio
 | `Y` | Toggle Pause | Pauses an active session or resumes a session paused by the mod |
 
 Change these under **Options → Controls → Key Binds → New Custom Music Client Side Player**.
+
+> [!WARNING]
+> **Beta behavior — 1.4.4-beta2**
+> The Up and Down Arrow volume shortcuts change the applied volume only while no Minecraft screen is open. They continue to use 5-percentage-point steps even though the Beta configuration slider supports every whole percentage from 0% to 100%.
+
 ## Single-track commands
 
 `/cplaysound` and `/playtrack` are aliases.

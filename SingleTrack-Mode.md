@@ -66,13 +66,13 @@ Depending on [Mod Configurations](Configuration-and-Data-Transfer#stable-143-set
 
 `/cplaysound` and `/playtrack` are aliases. Commands support the original event ID, custom display names within a namespace, loop selection, and pitch. See [Commands and Keybinds](Commands-and-Keybinds#single-track-commands).
 
-## 1.4.4 Beta: track-name tools
+## 1.4.4-beta2: track-name tools
 
 > [!WARNING]
-> **Beta feature — 1.4.4 Beta**
+> **Beta feature — 1.4.4-beta2**
 > This feature is still under development. It may be unstable, change significantly, or be removed in a future release.
 
-The bottom of Single Track Mode uses a two-by-two action layout:
+The bottom of Single Track Mode uses a two-by-two action layout. From upper left to lower right, the actions are:
 
 1. **Play Selected Track**
 2. **Rename Track**
@@ -81,7 +81,7 @@ The bottom of Single Track Mode uses a two-by-two action layout:
 
 **Restore Default Name** is available only when the selected track currently has a custom name. It removes that custom mapping and restores the display name derived from the original sound ID.
 
-Import and export icon buttons beside the list transfer all custom track-name mappings in a mod-generated `.txt` file:
+Import and export icon buttons beside the search field transfer all custom track-name mappings in a mod-generated `.txt` file:
 
 - Export writes only custom mappings; default names do not need to be stored.
 - Import validates the file before changing local data.
@@ -89,4 +89,4 @@ Import and export icon buttons beside the list transfer all custom track-name ma
 - Mappings for sound events that are not in the currently loaded resource packs are still importable and are not rejected merely because the track is currently unavailable.
 - A success toast reports the number of names actually changed.
 
-The operating-system file dialog requires Minecraft fullscreen mode to be disabled. See [Configuration and Data Transfer](Configuration-and-Data-Transfer#track-name-transfer-beta) for import behavior and file locations.
+The operating-system file dialog requires Minecraft fullscreen mode to be disabled. See [Configuration and Data Transfer](Configuration-and-Data-Transfer#track-name-transfer) for import behavior and file locations.

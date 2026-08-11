@@ -39,7 +39,7 @@ Press **Z** to open the main menu. The current menu provides:
 - **SingleTrack Mode** — browse and play one sound event;
 - **Playlist Mode** — create, edit, and play persistent playlists;
 - links to Modrinth, the source code, and the issue tracker;
-- **Mod Configs** — update checks and playback-feedback settings;
+- **Mod Configs** — update checks, playback-feedback settings, and, in 1.4.4-beta2, playback volume;
 - **Tips & Tricks** — short in-game usage reminders.
 
 If update checking is enabled and a newer compatible version is available, the Modrinth button displays an update indicator and version information.
@@ -56,5 +56,5 @@ If update checking is enabled and a newer compatible version is available, the M
 Starting a new single-track or playlist session replaces the mod's current playback session. Resource-pack reloads, leaving the server or world, and closing the client also stop mod-managed playback.
 
 > [!WARNING]
-> **1.4.4 Beta**
-> Beta builds add track-name transfer tools, a Restore Default Name button, and playback-volume configuration. These features may be unstable, change significantly, or be removed. See the Beta sections on the relevant Wiki pages.
+> **1.4.4-beta2**
+> This Beta adds track-name transfer tools, a Restore Default Name button, playback-volume configuration, and a warning before configuration drafts are discarded. These features may be unstable, change significantly, or be removed. See the Beta sections on the relevant Wiki pages.
