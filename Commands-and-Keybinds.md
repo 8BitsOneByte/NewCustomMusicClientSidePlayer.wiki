@@ -1,0 +1,153 @@
+# Commands and Keybinds
+
+The mod's slash commands are Fabric client commands. They control only this client's mod-managed playback and do not require the server to install the mod.
+
+Arguments in angle brackets are required. Arguments in square brackets are optional; do not type the brackets themselves.
+
+## Default key bindings
+
+| Default key | Action | Notes |
+| --- | --- | --- |
+| `Z` | Open Mod Menu | Opens the main screen and remembers the previous screen as its parent |
+| `Up Arrow` | Volume Up | Raises mod playback volume by 5 percentage points, up to 100% |
+| `Down Arrow` | Volume Down | Lowers mod playback volume by 5 percentage points, down to 0% |
+| `Left Arrow` | Previous Track | Playlist Mode only; wraps only when loop is enabled |
+| `Right Arrow` | Next Track | Playlist Mode only; wraps only when loop is enabled |
+| `Y` | Toggle Pause | Pauses an active session or resumes a session paused by the mod |
+
+Change these under **Options → Controls → Key Binds → New Custom Music Client Side Player**.
+## Single-track commands
+
+`/cplaysound` and `/playtrack` are aliases.
+
+```text
+/cplaysound "<namespace>:<sound>" [loop] [pitch]
+```
+
+Supported forms include:
+
+```text
+/cplaysound "namespace:sound"
+/cplaysound "namespace:sound" 1.25
+/cplaysound "namespace:sound" true
+/cplaysound "namespace:sound" true 1.25
+```
+
+- `sound` is a complete sound event ID. A custom display name may replace the path when it resolves to exactly one track in that namespace.
+- Quoting the complete token is recommended and is required when it contains spaces or other characters that Brigadier cannot read as one unquoted argument.
+- `loop` accepts `true` or `false` and defaults to `false`.
+- `pitch` is a finite, non-negative number and defaults to `1.0`.
+- If a display name is ambiguous, use the original full sound event ID.
+
+Command suggestions search full IDs, local paths, and custom display names.
+
+<img width="854" height="480" alt="Single-track command example" src="https://github.com/user-attachments/assets/85c8e0fd-672e-40b5-bc62-58e0e9f61aea" />
+
+*Screenshot from an earlier version; current commands also support pitch and custom display-name suggestions.*
+
+## Playlist commands
+
+`/cplaylist` and `/playtracks` are aliases. Playlist names are case-sensitive command arguments; use the suggestions to insert an existing name exactly. Quote names containing spaces, Unicode text, or punctuation.
+
+### Create
+
+```text
+/cplaylist create <playlistName>
+```
+
+Creates a new empty playlist. The trimmed name must be non-empty, no longer than 50 characters, and must not exactly match an existing playlist name.
+
+### Delete
+
+```text
+/cplaylist delete <playlistName>
+```
+
+Permanently deletes the named playlist.
+
+### Modify
+
+```text
+/cplaylist modify <playlistName>
+```
+
+Opens the graphical editor for the named playlist.
+
+### Play
+
+```text
+/cplaylist play <playlistName>
+/cplaylist play <playlistName> <startIndex>
+/cplaylist play <playlistName> <loop>
+/cplaylist play <playlistName> <loop> <startIndex>
+/cplaylist play <playlistName> <loop> <shuffle>
+/cplaylist play <playlistName> <loop> <startIndex> <shuffle>
+```
+
+- `startIndex` is a positive, 1-based index and defaults to `1`.
+- `loop` accepts `true` or `false` and defaults to `false` in commands.
+- `shuffle` accepts `true` or `false`, defaults to `false`, and requires `loop=true` when enabled.
+- When shuffle is enabled without an explicit start index, the mod chooses a random currently playable starting track.
+- When `loop=true` and shuffle is omitted or `false`, tracks keep their saved order and wrap back to the beginning after the last track.
+
+Examples:
+
+```text
+/cplaylist play "My Playlist"
+/cplaylist play "My Playlist" 3
+/cplaylist play "My Playlist" true true
+/cplaylist play "My Playlist" true 3 true
+```
+
+<img width="854" height="480" alt="Playlist command example" src="https://github.com/user-attachments/assets/b6521b85-4ca4-43c1-bcd9-cce258cc7a51" />
+
+*Screenshot from an earlier version; current playlist commands also support shuffle and additional argument forms.*
+
+## Skip commands
+
+### Exact offset
+
+```text
+/skip [offset]
+```
+
+The default offset is `1`.
+
+- `/skip 3` moves forward three playlist positions.
+- `/skip -2` moves backward two positions.
+- `/skip 0` replays the current track.
+- A looping playlist treats its order as circular.
+- A non-looping playlist reports an out-of-boundary error instead of wrapping.
+
+The target must be playable and an active playlist session must exist.
+
+<img width="854" height="480" alt="Playlist skip command example" src="https://github.com/user-attachments/assets/25675815-1a9d-43b8-bd0a-cf1e76b8cf62" />
+
+### Random playable track
+
+```text
+/skiprandom
+```
+
+Selects a random playable track from the active playlist. It is available only in Playlist Mode.
+
+## Pause and resume
+
+```text
+/pause
+/resume
+```
+
+- `/pause` toggles the current session: it pauses active playback and resumes playback that is already paused.
+- `/resume` resumes only a session currently paused by the mod and otherwise reports an error.
+- The default **Y** key provides the same toggle behavior as `/pause`.
+
+## Stop playback
+
+`/cstopsound` and `/stopsong` are aliases.
+
+```text
+/stopsong
+```
+
+Stops the current single-track or playlist session. If no mod-managed session is active, the command reports that no current sound was found.
