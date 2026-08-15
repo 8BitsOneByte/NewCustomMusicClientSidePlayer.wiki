@@ -17,9 +17,7 @@ Arguments in angle brackets are required. Arguments in square brackets are optio
 
 Change these under **Options → Controls → Key Binds → New Custom Music Client Side Player**.
 
-> [!WARNING]
-> **Beta behavior — 1.4.4-beta2**
-> The Up and Down Arrow volume shortcuts change the applied volume only while no Minecraft screen is open. They continue to use 5-percentage-point steps even though the Beta configuration slider supports every whole percentage from 0% to 100%.
+The Up and Down Arrow volume shortcuts change the applied volume only while no Minecraft screen is open. They continue to use 5-percentage-point steps even though Mod Configurations supports every whole percentage from 0% to 100%.
 
 ## Single-track commands
 
@@ -94,6 +92,7 @@ Opens the graphical editor for the named playlist.
 - `shuffle` accepts `true` or `false`, defaults to `false`, and requires `loop=true` when enabled.
 - When shuffle is enabled without an explicit start index, the mod chooses a random currently playable starting track.
 - When `loop=true` and shuffle is omitted or `false`, tracks keep their saved order and wrap back to the beginning after the last track.
+- If the requested playlist and settings cannot produce a playable track, the command rejects the request with a red chat error. The graphical playback screen handles the corresponding condition by disabling **Start Playing** and showing a tooltip.
 
 Examples:
 

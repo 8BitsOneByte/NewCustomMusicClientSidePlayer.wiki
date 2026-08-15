@@ -14,6 +14,8 @@ Single Track Mode lists the sound events currently available to Minecraft's soun
 4. Choose **Play Selected Track**.
 5. Select loop on or off, enter a pitch if desired, and start playback.
 
+The bottom actions use a two-by-two layout. From upper left to lower right, they are **Play Selected Track**, **Rename Track**, **Restore Default Name**, and **Back**. Play and Rename require a selected track; Restore additionally requires that the selected track currently have a custom name.
+
 The default pitch is `1.0`. Pitch must be a finite, non-negative number. The playback-status text displays pitch within Minecraft's conventional `0.5`–`2.0` range even if a more extreme non-negative value was entered.
 
 <img width="854" height="480" alt="Single-track loop and playback confirmation screen" src="https://github.com/user-attachments/assets/baf89161-c139-48be-b139-21227b990273" />
@@ -39,7 +41,7 @@ The browser displays Minecraft events with the vanilla icon and events from othe
 
 See [Resource Pack Guide](Resource-Pack-Guide) for the expected resource-pack structure.
 
-## Rename a track
+## Rename or restore a track name
 
 Track renaming is local to this mod. It changes the displayed name used by the browser, playlists, feedback, and command suggestions; it does not rename the sound event or modify the resource pack.
 
@@ -54,32 +56,21 @@ Rules:
 - two tracks in the same namespace cannot have the same display name, ignoring letter case;
 - spaces, Unicode characters, punctuation, and underscores are accepted.
 
-In stable 1.4.3, entering the exact default name derived from the last part of the sound ID removes the custom mapping. For example, the default display name of `chinesesong:album/sparkling_red_star` is `sparkling_red_star`.
+To remove a custom mapping directly, select the track and choose **Restore Default Name**. The button is available only while the selected track has a custom name. Entering the exact default name in the rename screen also removes the custom mapping.
+
+The default name is derived from the last part of the sound ID. For example, the default display name of `chinesesong:album/sparkling_red_star` is `sparkling_red_star`.
 
 Custom names are associated with the original full sound event ID. If a resource-pack author changes that ID, the old name mapping does not automatically move to the new event.
 
 ## Playback feedback
 
-Depending on [Mod Configurations](Configuration-and-Data-Transfer#stable-143-settings), starting a track can display a custom now-playing toast and either chat, overlay, or no textual feedback. The feedback includes the namespace, displayed track name, loop state, and pitch where appropriate.
+Depending on [Mod Configurations](Configuration-and-Data-Transfer#settings), starting a track can display a custom now-playing toast and either chat, overlay, or no textual feedback. The feedback includes the namespace, displayed track name, loop state, and pitch where appropriate.
 
 ## Use commands instead
 
 `/cplaysound` and `/playtrack` are aliases. Commands support the original event ID, custom display names within a namespace, loop selection, and pitch. See [Commands and Keybinds](Commands-and-Keybinds#single-track-commands).
 
-## 1.4.4-beta2: track-name tools
-
-> [!WARNING]
-> **Beta feature — 1.4.4-beta2**
-> This feature is still under development. It may be unstable, change significantly, or be removed in a future release.
-
-The bottom of Single Track Mode uses a two-by-two action layout. From upper left to lower right, the actions are:
-
-1. **Play Selected Track**
-2. **Rename Track**
-3. **Restore Default Name**
-4. **Back**
-
-**Restore Default Name** is available only when the selected track currently has a custom name. It removes that custom mapping and restores the display name derived from the original sound ID.
+## Import and export track names
 
 Import and export icon buttons beside the search field transfer all custom track-name mappings in a mod-generated `.txt` file:
 

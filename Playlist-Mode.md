@@ -19,21 +19,17 @@ The playlist screen lets you:
 - move playlists up or down in the saved order;
 - import or export playlists.
 
-In stable 1.4.3, graphical playlist names are trimmed, must contain 1–50 characters, and cannot match another playlist name when letter case is ignored. Spaces, Unicode characters, punctuation, and underscores are accepted. Commands identify existing playlists by their exact saved spelling, so using command suggestions is recommended.
+## Playlist names
 
-## 1.4.4-beta2: case-sensitive playlist names
-
-> [!WARNING]
-> **Beta behavior — 1.4.4-beta2**
-> This behavior is still under development. It may change significantly or be removed in a future release.
-
-Graphical create and rename screens now compare playlist names exactly and case-sensitively, matching command and storage behavior:
+Graphical create and rename screens trim names, require 1–50 characters, and compare names exactly and case-sensitively, matching command and storage behavior. Spaces, Unicode characters, punctuation, and underscores are accepted.
 
 - names such as `TEST` and `test` can coexist;
 - a rename that changes only letter case is allowed unless another playlist already has that exact target spelling;
 - leaving the name exactly unchanged is still rejected as not being a rename;
 - playlist import treats only an exact name collision as occupied and keeps its existing automatic numeric-suffix behavior for that collision;
 - a case-only difference no longer causes an imported playlist to be renamed automatically.
+
+Commands identify existing playlists by their exact saved spelling, so using command suggestions is recommended.
 
 ## Edit tracks
 
@@ -56,7 +52,7 @@ Saving the editor triggers a client-resource reload so the screen can rebuild fr
 
 ## Configure playback
 
-Select a non-empty playlist and choose **Play Selected List**. The confirmation screen provides:
+Select a playlist and choose **Play Selected List**. This action remains available for an empty or currently unplayable playlist so you can still inspect its saved order, unavailable tracks, starting position, loop setting, and shuffle setting. The confirmation screen provides:
 
 - **Start index** — a 1-based position; blank means track 1;
 - **Loop** — wraps the playlist at its ends;
@@ -65,6 +61,20 @@ Select a non-empty playlist and choose **Play Selected List**. The confirmation 
 When shuffle is enabled with no start index entered, the mod chooses a random playable starting track. When loop is disabled, playback stops after reaching the end and cannot shuffle.
 
 Tracks that are currently unavailable or unplayable are highlighted in previews and skipped during playback where possible. The playlist entry remains saved, so restoring the resource pack can make it playable again.
+
+### When Start Playing is unavailable
+
+Only the **Start Playing** action on the confirmation screen is disabled when the current playlist and settings cannot produce a playable track:
+
+1. An empty playlist uses the existing empty-playlist message.
+2. An invalid starting index uses the existing starting-index error.
+3. If the complete playlist has no currently playable sound, Start Playing is disabled in both loop modes and its tooltip reports that no playable sound was found.
+4. If loop mode is disabled and every playable track is before the selected starting position, Start Playing is disabled because no playable track remains between that position and the end.
+5. If loop mode is enabled, any playable track anywhere in the playlist is sufficient because playback can wrap around to an earlier position.
+
+A partially playable playlist remains supported. Unavailable entries stay visible and are skipped, while any valid candidate allowed by the current loop and starting-position settings keeps Start Playing available.
+
+The screen updates this availability as its playback settings change. Command-based playlist playback has no button to disable, so an invalid attempt instead reports a red error in chat.
 
 <img width="854" height="480" alt="Playlist playback options and track preview" src="https://github.com/user-attachments/assets/365ded4d-b04d-44c3-a514-f9ed6b8599c4" />
 

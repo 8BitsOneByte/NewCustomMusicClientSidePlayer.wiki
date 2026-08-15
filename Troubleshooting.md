@@ -18,7 +18,7 @@ The mod lists registered sound events, not every raw `.ogg` file. See [Resource 
 
 - Enter a world first; playback requires an active client world and player.
 - Make sure Minecraft's Master Volume is above zero.
-- Raise the mod's playback volume with **Up Arrow**. In 1.4.4-beta2, also check the Playback Volume slider.
+- Raise the mod's playback volume with **Up Arrow** or check **Playback Volume** in Mod Configurations.
 - Verify that the sound event still exists and resolves to a playable sound.
 - If the pack was edited, reload resources and select the event again.
 - Try the original event ID with `/cplaysound "namespace:path"` to rule out an ambiguous custom display name.
@@ -33,7 +33,12 @@ The saved sound event ID is no longer available or playable in the currently loa
 - Confirm that the pack still uses the same namespace and path.
 - If the event was intentionally renamed, edit the playlist and add the new ID.
 
-Playback skips unavailable entries where possible. If no playable event remains, the playlist cannot start.
+Playback skips unavailable entries where possible. **Play Selected List** remains available so you can inspect the playlist and its playback settings, but **Start Playing** is disabled when the current settings cannot produce a playable track.
+
+- If no playable event exists anywhere in the playlist, Start Playing is disabled whether loop mode is on or off.
+- If loop mode is off, at least one playable track must remain at or after the selected starting position.
+- If loop mode is on, a playable track anywhere in the playlist is sufficient because playback can wrap around.
+- Command-based playback reports the same unavailable-playlist condition as a red chat error.
 
 ## Previous, next, or skip reaches a boundary
 
@@ -67,7 +72,7 @@ Warnings mean at least some content is recoverable. Read the listed categories b
 - compatible content is imported;
 - skipped content keeps its current local value or is omitted, depending on the transfer type;
 - playlist name collisions may be renamed automatically;
-- track-name replacements in 1.4.4-beta2 are shown before they overwrite a local custom name.
+- track-name replacements are shown before they overwrite a local custom name.
 
 An error such as **Invalid File**, **Could Not Read**, or **No Importable Content Found** stops the operation without applying a partial preview.
 
@@ -75,9 +80,9 @@ An error such as **Invalid File**, **Could Not Read**, or **No Importable Conten
 
 Choose **Apply** after changing settings or importing a configuration. The screen keeps changes as a draft until Apply successfully saves them.
 
-In stable 1.4.3, Back or Esc discards the draft directly. In 1.4.4-beta2, either action opens an unapplied-changes warning when the draft is dirty. Choose **Keep Editing** to return to the same draft or **Discard Changes** to leave immediately. Esc is intentionally ignored for the first three seconds on the warning screen; after the countdown finishes, pressing Esc discards the draft.
+Back or Esc opens an unapplied-changes warning when the draft is dirty. Choose **Keep Editing** to return to the same draft or **Discard Changes** to leave immediately. Esc is intentionally ignored for the first three seconds on the warning screen; after the countdown finishes, pressing Esc discards the draft.
 
-Stable 1.4.3 may load defaults for fields missing from an older `config.json` without immediately rewriting the file. 1.4.4-beta2 fills missing known fields during its silent configuration migration where writing succeeds.
+Version 1.4.4 fills missing known fields in an otherwise valid `config.json` during its silent configuration migration where writing succeeds. Existing valid fields and unknown future fields are preserved.
 
 ## Update information is missing
 

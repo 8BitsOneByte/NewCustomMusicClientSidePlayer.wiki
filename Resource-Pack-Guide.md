@@ -80,7 +80,9 @@ After enabling, disabling, or modifying a resource pack, reload client resources
 
 Saved playlist entries are not deleted just because their resource pack is unavailable. Missing or unplayable entries are highlighted in playlist previews and skipped where possible. Enabling the matching pack again restores their ability to play if the same IDs still exist.
 
-Custom track-name mappings also remain keyed to their original IDs. Stable 1.4.3 does not provide a transfer button for those mappings; 1.4.4-beta2 adds the import/export workflow described in [Single Track Mode](SingleTrack-Mode#144-beta2-track-name-tools).
+Custom track-name mappings also remain keyed to their original IDs. Version 1.4.4 can import and export those mappings through the workflow described in [Single Track Mode](SingleTrack-Mode#import-and-export-track-names).
+
+If the current playlist and playback settings cannot find a playable candidate, the playback screen disables **Start Playing** while keeping the saved unavailable entries intact. See [Playlist Mode](Playlist-Mode#when-start-playing-is-unavailable) for the loop and starting-position rules.
 
 ## Compatibility with players who do not use the mod
 
