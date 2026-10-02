@@ -3,7 +3,11 @@
 New Custom Music Client Side Player is a client-side Fabric mod for playing, organizing, and controlling music exposed by Minecraft resource packs. It provides a visual single-track browser, persistent playlists, client-side commands, configurable playback feedback, and convenient key bindings.
 
 > [!NOTE]
-> This Wiki documents the latest stable release, **1.4.4**, for **Minecraft 26.2**.
+> Unless a section is marked otherwise, this Wiki documents the latest stable release, **1.5.1**, for **Minecraft 26.3**.
+
+> [!WARNING]
+> **Alpha features — 1.5.2-snapshot1**
+> Features marked as Alpha are still under development. They may be unstable, change significantly, or be removed in a future release. Back up your mod configuration files before testing, and use the documentation that matches your installed version.
 
 ## Quick start
 
@@ -36,19 +40,11 @@ All default keys can be changed under **Options → Controls → Key Binds → N
 | [Resource Pack Guide](Resource-Pack-Guide) | Namespaces, sound event IDs, and a minimal pack example |
 | [Troubleshooting](Troubleshooting) | Common playback, resource-pack, and file-dialog problems |
 
-## What's new in 1.4.4
+## 1.5.2-snapshot1 preview
 
-Version 1.4.4 adds:
+The Alpha adds **Keep Playing in Game Menu**, an optional setting for continuing an existing music session while switching worlds or servers. It defaults to OFF.
 
-- importing and exporting custom track names;
-- restoring a selected track to the default name derived from its sound ID;
-- playback-volume management in Mod Configurations;
-- silent migration of the legacy playback-volume file into the main configuration;
-- clearer, localized configuration-import warnings;
-- a warning before unapplied configuration changes are discarded;
-- case-sensitive playlist-name checks that agree across graphical screens, imports, and commands.
-
-See [Single Track Mode](SingleTrack-Mode#import-and-export-track-names), [Playlist Mode](Playlist-Mode#playlist-names), and [Configuration and Data Transfer](Configuration-and-Data-Transfer) for details.
+See [Configuration and Data Transfer](Configuration-and-Data-Transfer#keep-playing-in-game-menu-alpha) to enable it, and [Playlist Mode](Playlist-Mode#playback-between-worlds-and-servers-alpha) for playlist behavior between worlds.
 
 ## Links
 

@@ -111,3 +111,19 @@ See [Configuration and Data Transfer](Configuration-and-Data-Transfer#playlist-t
 The previous/next keys and skip commands affect only playlist playback. Non-looping playlists stop at their boundaries; looping playlists wrap around.
 
 For command syntax, see [Commands and Keybinds](Commands-and-Keybinds#playlist-commands).
+
+## Playback between worlds and servers (Alpha)
+
+> [!WARNING]
+> **Alpha — 1.5.2-snapshot1**
+> This behavior is under development and may change or be removed. See the [Alpha notice](Home) before testing.
+
+Enable [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu-alpha) to retain your session when disconnecting. The current track continues from its existing position, and a manually paused track stays paused.
+
+If the track finishes while you are in a game menu:
+
+- a playlist with more tracks remaining, or with Loop enabled, waits until you enter a world or join a server before playing the next track;
+- vanilla music remains muted while the playlist is waiting to continue;
+- the final track of a non-looping playlist ends the session and restores the saved vanilla music volume. A completed non-looping single track also restores that volume.
+
+Playback shortcuts are available during normal gameplay. Enter a world again to use them.

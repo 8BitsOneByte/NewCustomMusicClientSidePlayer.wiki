@@ -1,24 +1,24 @@
 # Getting Started
 
-This guide covers the latest stable release, **1.4.4**, for **Minecraft 26.2**. The mod runs entirely on the client; a server does not need to install it.
+This guide covers the latest stable release, **1.5.1**, for **Minecraft 26.3**. The mod runs entirely on the client; a server does not need to install it.
 
 ## Requirements
 
-- Minecraft 26.2
-- Fabric Loader 0.19.3 or newer
-- Fabric API for Minecraft 26.2
-- New Custom Music Client Side Player 1.4.4
+- Minecraft 26.3
+- Fabric Loader 0.19.5 or newer
+- Fabric API for Minecraft 26.3
+- New Custom Music Client Side Player 1.5.1, or 1.5.2-snapshot1 for the Alpha features
 - A resource pack that exposes music through valid Minecraft sound events
 
 Use matching versions from the [Modrinth versions page](https://modrinth.com/mod/new-custom-music-client-side-player/versions). A file for a different Minecraft version may not load.
 
 ## Installation
 
-1. Install the Fabric Loader profile for Minecraft 26.2.
+1. Install the Fabric Loader profile for Minecraft 26.3.
 2. Place Fabric API and this mod in the profile's `mods` folder.
 3. Start Minecraft with that Fabric profile.
 4. Open **Options → Resource Packs** and enable the music resource pack you want to use.
-5. Enter a world. Playback requires an active client world and player.
+5. Enter a world to start a music session.
 
 If your pack does not appear in the player, see [Resource Pack Guide](Resource-Pack-Guide) and [Troubleshooting](Troubleshooting).
 
@@ -55,4 +55,8 @@ When upgrading from an earlier version, existing playback-volume settings are mi
 - Use [Single Track Mode](SingleTrack-Mode) when you want to search the currently loaded sound events and play one immediately.
 - Use [Playlist Mode](Playlist-Mode) when you want an ordered collection that persists between game sessions.
 
-Starting a new single-track or playlist session replaces the mod's current playback session. Resource-pack reloads, leaving the server or world, and closing the client also stop mod-managed playback.
+Starting a new single-track or playlist session replaces the mod's current playback session. Resource-pack reloads and closing the client stop mod-managed playback.
+
+> [!WARNING]
+> **Alpha — 1.5.2-snapshot1**
+> The Alpha provides [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu-alpha) to continue an existing session after disconnecting. Alpha features may change or be removed; see the [Alpha notice](Home) before testing.

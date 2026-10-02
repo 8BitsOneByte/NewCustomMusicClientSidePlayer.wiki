@@ -10,8 +10,25 @@ Open the mod menu with **Z**, choose **Mod Configs**, and adjust the settings fo
 | Now Playing Toast | On | Shows the mod's custom now-playing toast when playback starts or advances |
 | Playback Feedback | Chat | Chooses Chat, Overlay, or Off for textual playback feedback |
 | Playback Volume | 100% | Controls the volume of playback managed by this mod |
+| Keep Playing in Game Menu **(Alpha: 1.5.2-snapshot1)** | Off | Preserves the current music session when disconnecting from a world or server |
 
 Update checking does not install updates automatically. The Modrinth button remains the place to review and download a release.
+
+## Keep Playing in Game Menu (Alpha)
+
+> [!WARNING]
+> **Alpha — 1.5.2-snapshot1**
+> This setting is under development and may change or be removed. See the [Alpha notice](Home) before testing.
+
+To keep music playing while switching worlds or servers:
+
+1. Enter a world, press **Z**, and open **Mod Configs**.
+2. Turn **Keep Playing in Game Menu** ON and choose **Apply**.
+3. Start a track or playlist, then disconnect from the world or server.
+
+ON preserves the current session, including its playback position, manual-pause state, and playlist progress. OFF ends the session when you disconnect. Existing configurations receive OFF for this setting.
+
+Automatic playlist advancement waits while you are in the game menus and resumes after you enter a world or join a server. See [Playlist Mode](Playlist-Mode#playback-between-worlds-and-servers-alpha) for what happens when the current track finishes.
 
 ## Unapplied changes
 
@@ -92,11 +109,11 @@ The mod stores its data below:
 <Minecraft game directory>/config/newcustommusicclientsideplayer/
 ```
 
-Version 1.4.4 uses:
+The current release uses:
 
 | File | Purpose |
 | --- | --- |
-| `config.json` | Playback volume, update-check, now-playing-toast, and playback-feedback settings |
+| `config.json` | Mod settings, including playback volume |
 | `playlists.json` | Saved playlists, track order, and modification time |
 | `track_names.json` | Local custom names keyed by full sound event ID |
 | `playback_volume.json.migrated` | Optional retired copy of the legacy volume file after a successful migration |

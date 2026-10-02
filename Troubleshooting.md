@@ -16,14 +16,14 @@ The mod lists registered sound events, not every raw `.ogg` file. See [Resource 
 
 ## A selected track does not play
 
-- Enter a world first; playback requires an active client world and player.
+- Enter a world first to start playback.
 - Make sure Minecraft's Master Volume is above zero.
 - Raise the mod's playback volume with **Up Arrow** or check **Playback Volume** in Mod Configurations.
 - Verify that the sound event still exists and resolves to a playable sound.
 - If the pack was edited, reload resources and select the event again.
 - Try the original event ID with `/cplaysound "namespace:path"` to rule out an ambiguous custom display name.
 
-Starting a new mod playback session replaces the existing one. Disconnecting, closing the client, or reloading resources stops the active session.
+Starting a new mod playback session replaces the existing one. Closing the client or reloading resources stops the active session.
 
 ## A playlist contains dark or unavailable rows
 
@@ -40,17 +40,31 @@ Playback skips unavailable entries where possible. **Play Selected List** remain
 - If loop mode is on, a playable track anywhere in the playlist is sufficient because playback can wrap around.
 - Command-based playback reports the same unavailable-playlist condition as a red chat error.
 
-## Previous, next, or skip reaches a boundary
+## I cannot switch to the previous or next track
+
+Check that you are playing a playlist, then close any open screen before using the Left/Right Arrow keys.
 
 Non-looping playlists do not wrap. The Left/Right Arrow keys and `/skip` report or stop at the first and last track. Enable loop mode if you want circular navigation.
 
 Shuffle also requires loop mode. If shuffle cannot find a playable event, check the resource packs and playlist contents.
 
-## Pause behavior looks unusual
+## Music keeps playing when I pause the game
 
-The mod keeps its current audio channel alive when Minecraft is paused and while changing dimensions. While the game is paused, the current audio can continue, but playlist advancement waits for client ticking to resume after the current track finishes.
+Pausing Minecraft lets the current mod track continue. If the track finishes while the game is paused, the playlist waits for the game to resume before advancing.
 
 Use **Y** or `/pause` to apply the mod's own pause state. `/resume` resumes only a session paused by the mod.
+
+## Why do some game sounds keep playing?
+
+If elytra wind or another world sound keeps playing after changing dimensions, check your mod version. Versions before **1.5.2-snapshot1** have a known bug that can leave sounds from the previous world playing while a mod music session is active. This can affect elytra wind, ambient loops, minecart sounds, and entity-bound sounds.
+
+Upgrade to **1.5.2-snapshot1** or a newer compatible version to avoid this issue. Snapshot1 is an Alpha release; read the [Alpha notice](Home) before installing it.
+
+## Why do I sometimes hear a noise when closing a chest or another screen?
+
+Check whether your mod music was manually paused when the noise occurred. Versions before **1.5.2-snapshot1** have a known bug where closing a chest or another screen can briefly resume manually paused music. That short burst of audio may sound like an unexpected noise.
+
+Upgrade to **1.5.2-snapshot1** or a newer compatible version to avoid this issue. Snapshot1 is an Alpha release; read the [Alpha notice](Home) before installing it.
 
 ## Import or export is disabled
 
@@ -95,7 +109,7 @@ Updates are never installed automatically. Download releases from [Modrinth](htt
 If the problem persists, open an issue on the [GitHub issue tracker](https://github.com/8BitsOneByte/NewCustomMusicClientSidePlayer/issues) and include:
 
 - Minecraft, Fabric Loader, Fabric API, and mod versions;
-- whether the build is stable or Beta;
+- whether the build is stable, Beta, or an Alpha snapshot;
 - the steps needed to reproduce the problem;
 - the relevant resource-pack namespace and sound event ID;
 - logs or screenshots that do not expose private paths or personal information.
