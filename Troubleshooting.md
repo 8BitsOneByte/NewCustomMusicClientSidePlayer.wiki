@@ -25,6 +25,18 @@ The mod lists registered sound events, not every raw `.ogg` file. See [Resource 
 
 Starting a new mod playback session replaces the existing one. Closing the client or reloading resources stops the active session.
 
+## Why does the same track or playlist play different music?
+
+You may hear different music after updating Minecraft or a resource pack, or after importing an old playlist, even though the selected entry still has the same name.
+
+The mod plays **sound events**. A playlist stores sound event IDs, and Minecraft chooses the audio associated with each event in the currently loaded resources. Exporting and importing a playlist preserves those IDs; the audio files and event definitions come from the game and resource packs installed in the destination instance.
+
+- One event can contain several possible tracks. Minecraft can select a different one each time the event is played, even with the same playlist and game version.
+- Minecraft updates, resource-pack updates, and changes to enabled packs or their priority can change the audio associated with the same event ID.
+- A custom track name changes the displayed label. The event behind that label still determines which audio plays.
+
+Check the full event ID, including its namespace, then compare your Minecraft version, resource-pack versions, enabled packs, and pack order with the previous setup. To select a specific song consistently, use an event that maps only to that song. See [Resource Pack Guide](Resource-Pack-Guide#sound-event-ids) for how events relate to audio files and how to give each song its own event.
+
 ## A playlist contains dark or unavailable rows
 
 The saved sound event ID is no longer available or playable in the currently loaded packs. Playlist data is intentionally retained.
