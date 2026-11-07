@@ -3,17 +3,17 @@
 New Custom Music Client Side Player is a client-side Fabric mod for playing, organizing, and controlling music exposed by Minecraft resource packs. It provides a visual single-track browser, persistent playlists, client-side commands, configurable playback feedback, and convenient key bindings.
 
 > [!NOTE]
-> Unless a section is marked otherwise, this Wiki documents the latest stable release, **1.5.1**, for **Minecraft 26.3**.
+> Unless marked Alpha, this Wiki documents stable **1.5.1** for **Minecraft 26.3**. Alpha sections cover **1.5.2-snapshot2**.
 
 > [!WARNING]
-> **Alpha features — 1.5.2-snapshot1**
-> Features marked as Alpha are still under development. They may be unstable, change significantly, or be removed in a future release. Back up your mod configuration files before testing, and use the documentation that matches your installed version.
+> **Alpha features — 1.5.2-snapshot2**
+> Features marked as Alpha are still under development and may change or be removed. Back up the entire `config/newcustommusicclientsideplayer/` folder before testing. Snapshot2 migrates playlists and custom names to newer formats; keep your pre-upgrade backup if you need to return to an older version.
 
 ## Quick start
 
 1. Install Fabric Loader, Fabric API, and the version of this mod made for your Minecraft version.
 2. Put the mod JAR in your Minecraft `mods` folder.
-3. Enable a resource pack containing valid sound events.
+3. Enable a music resource pack. Stable 1.5.1 uses registered sound events; snapshot2 can also browse OGG files directly.
 4. Enter a world and press **Z** to open the mod menu.
 5. Choose **SingleTrack Mode** to browse sounds, or **Playlist Mode** to organize several sounds.
 
@@ -33,18 +33,20 @@ All default keys can be changed under **Options → Controls → Key Binds → N
 | Page | What it covers |
 | --- | --- |
 | [Getting Started](Getting-Started) | Installation, first launch, and the main menu |
-| [Single Track Mode](SingleTrack-Mode) | Browsing, renaming, and playing one sound event |
+| [Single Track Mode](SingleTrack-Mode) | Browsing, renaming, and playing one track; Alpha source selection |
 | [Playlist Mode](Playlist-Mode) | Creating, editing, transferring, and playing playlists |
 | [Commands and Keybinds](Commands-and-Keybinds) | Every public command and default key |
 | [Configuration and Data Transfer](Configuration-and-Data-Transfer) | Settings, files, import/export, and migration behavior |
-| [Resource Pack Guide](Resource-Pack-Guide) | Namespaces, sound event IDs, and a minimal pack example |
+| [Resource Pack Guide](Resource-Pack-Guide) | Sound events, direct OGG files, namespaces, and pack examples |
 | [Troubleshooting](Troubleshooting) | Common playback, resource-pack, and file-dialog problems |
 
-## 1.5.2-snapshot1 preview
+## 1.5.2-snapshot2 preview
 
-The Alpha adds **Keep Playing in Game Menu**, an optional setting for continuing an existing music session while switching worlds or servers. It defaults to OFF.
+The Alpha lets you choose **Sound Events** or **Ogg Files** in [Track Source](Configuration-and-Data-Transfer#track-source-alpha). Browse and play individual OGG files, create playlists for either source, and keep separate custom names and playlists in each mode. Matching search text is green, and custom track names are yellow outside the matched text.
 
-See [Configuration and Data Transfer](Configuration-and-Data-Transfer#keep-playing-in-game-menu-alpha) to enable it, and [Playlist Mode](Playlist-Mode#playback-between-worlds-and-servers-alpha) for playlist behavior between worlds.
+The Alpha also includes **Keep Playing in Game Menu**, which defaults to OFF. See [Configuration and Data Transfer](Configuration-and-Data-Transfer#keep-playing-in-game-menu-alpha) and [Playlist Mode](Playlist-Mode#playback-between-worlds-and-servers-alpha) for continued sessions between worlds.
+
+When testing, report playback or migration problems, missing or mixed-up lists and names, and crashes, freezes, or unusual memory use with large resource packs or other mods. Include logs, your mod/resource-pack list, and steps to reproduce; see [Reporting a bug](Troubleshooting#reporting-a-bug).
 
 ## Links
 

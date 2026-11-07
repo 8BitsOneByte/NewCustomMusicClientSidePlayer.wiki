@@ -1,6 +1,16 @@
 # Playlist Mode
 
-Playlist Mode stores ordered collections of sound event IDs so you can reuse them between Minecraft sessions. Open the mod menu with **Z**, then choose **Playlist Mode**.
+Playlist Mode stores ordered collections of tracks for reuse between Minecraft sessions. Open the mod menu with **Z**, then choose **Playlist Mode**. Stable 1.5.1 uses sound events.
+
+> [!WARNING]
+> **Alpha — 1.5.2-snapshot2**
+> The Alpha supports separate sound-event and OGG playlists. Back up your mod data before upgrading; see the [Alpha notice](Home) and [migration guide](Configuration-and-Data-Transfer#snapshot2-playlists-and-custom-names-alpha).
+
+## Choose a playlist source (Alpha)
+
+Set **Mod Configs → Track Source**, choose **Apply**, and open Playlist Mode. The indicator at the upper left shows **Sound Events** in green or **Ogg Files** in gold. Only playlists belonging to that source appear.
+
+New playlists use the screen's source. Viewing, editing, renaming, and starting playback keep that same source. Each playlist contains tracks from one source; changing the preference does not convert saved playlists or change a running queue. To manage the other source, change the setting and reopen Playlist Mode.
 
 <img width="854" height="480" alt="Playlist Mode playlist-management screen" src="https://github.com/user-attachments/assets/1ce2122d-ad3d-4c7e-bbb9-4bb33fdc60c9" />
 
@@ -27,18 +37,20 @@ Graphical create and rename screens trim names, require 1–50 characters, and c
 - a rename that changes only letter case is allowed unless another playlist already has that exact target spelling;
 - leaving the name exactly unchanged is still rejected as not being a rename;
 - playlist import treats only an exact name collision as occupied and keeps its existing automatic numeric-suffix behavior for that collision;
-- a case-only difference no longer causes an imported playlist to be renamed automatically.
+- a case-only difference does not cause an imported playlist to be renamed automatically.
 
-Commands identify existing playlists by their exact saved spelling, so using command suggestions is recommended.
+In snapshot2, these checks apply separately to each source. You can create `Chill` in Sound Events and another `Chill` in Ogg Files. Their tracks, saved order, renames, and deletions remain independent.
+
+Commands identify existing playlists by their exact saved spelling in the currently applied source, so using command suggestions is recommended.
 
 ## Edit tracks
 
-The editor shows available sound events on the left and the playlist on the right.
+The editor shows available tracks on the left and the saved playlist order on the right. In snapshot2, the available tracks come from the editor's source.
 
 1. Choose a namespace from the drop-down selector below the lists.
-2. Search the available side by sound-event path or displayed track name.
-3. Click an available track to add it.
-4. Click a playlist track to remove it.
+2. Search the available side by resource path or displayed track name.
+3. Click an available track's right-arrow icon to add it.
+4. Click a playlist track's left-arrow icon to remove it.
 5. Use the row controls to move playlist tracks up or down.
 6. Choose **Done** to save. You can also rename the playlist from this screen.
 
@@ -48,7 +60,15 @@ The editor shows available sound events on the left and the playlist on the righ
 
 <img width="854" height="480" alt="Changing track order in the playlist editor" src="https://github.com/user-attachments/assets/271a288e-797b-46cd-99b5-b2552ee1fc5b" />
 
-Saving the editor triggers a client-resource reload so the screen can rebuild from current sound data. An active mod playback session stops during a resource reload.
+Choose **Done** to save changed track contents. Saving changes or confirming a playlist rename reloads client resources, which stops an active mod playback session. Esc leaves the editor without saving its pending track edits.
+
+In snapshot2, the available OGG list uses the [single-track filename and path rules](SingleTrack-Mode#names-in-ogg-files-mode-alpha). The playlist on the right keeps your chosen order. Custom names are yellow on both sides, and visible search matches in the available list are green. The playlist-name search on the management screen also highlights matches in green.
+
+## View tracks without editing the playlist
+
+Hover a playlist's icon and click its view arrow to open **View Playlist Tracks**. You can inspect its saved order and rename a selected track locally. Renaming a track updates its display name wherever that same resource is used; it does not change the playlist's track ID or order.
+
+In snapshot2, this view and the playback preview use the playlist's source-specific names. Custom names are yellow, and the row description identifies a sound event or a music file.
 
 ## Configure playback
 
@@ -84,7 +104,7 @@ The screen updates this availability as its playback settings change. Command-ba
 
 ## Import and export
 
-Use the import and export icon buttons on the playlist-management screen. Export creates a mod-generated `.txt` transfer file containing playlist names, track order, and metadata.
+Use the import and export icon buttons on the playlist-management screen. Export creates a mod-generated `.txt` transfer file containing playlist names, track order, and metadata. In snapshot2, it includes both source groups, even when only one source is currently shown.
 
 Import is previewed before data is written:
 
@@ -92,8 +112,10 @@ Import is previewed before data is written:
 - if nothing can be imported, the operation stops without changing local playlists;
 - recoverable issues are grouped on a warning screen;
 - compatible playlists can still be imported;
-- conflicting names may be renamed automatically instead of overwriting the local playlist;
+- conflicting names may be renamed automatically instead of overwriting the local playlist; in snapshot2, only names in the same source conflict;
 - invalid track entries may be skipped while valid entries in the same playlist are kept.
+
+In snapshot2, warning details are grouped by source; sources without warnings have no empty section. Confirming imports compatible playlists from both sources. Switch Track Source and reopen Playlist Mode to see lists imported into the other source.
 
 The operating-system file dialog requires fullscreen mode to be disabled.
 
@@ -115,7 +137,7 @@ For command syntax, see [Commands and Keybinds](Commands-and-Keybinds#playlist-c
 ## Playback between worlds and servers (Alpha)
 
 > [!WARNING]
-> **Alpha — 1.5.2-snapshot1**
+> **Alpha — introduced in 1.5.2-snapshot1; updated guidance for snapshot2**
 > This behavior is under development and may change or be removed. See the [Alpha notice](Home) before testing.
 
 Enable [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu-alpha) to retain your session when disconnecting. The current track continues from its existing position, and a manually paused track stays paused.
@@ -123,7 +145,7 @@ Enable [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-
 If the track finishes while you are in a game menu:
 
 - a playlist with more tracks remaining, or with Loop enabled, waits until you enter a world or join a server before playing the next track;
-- vanilla music remains muted while the playlist is waiting to continue;
-- the final track of a non-looping playlist ends the session and restores the saved vanilla music volume. A completed non-looping single track also restores that volume.
+- in snapshot2, vanilla music waits while the mod session remains active, including manual pause and waiting between tracks; the MUSIC volume slider stays at your chosen value;
+- the final track of a non-looping playlist ends the session, allowing normal vanilla music scheduling to continue. A completed non-looping single track also ends its session.
 
 Playback shortcuts are available during normal gameplay. Enter a world again to use them.

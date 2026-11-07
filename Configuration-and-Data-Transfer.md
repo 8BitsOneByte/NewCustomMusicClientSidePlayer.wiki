@@ -2,6 +2,9 @@
 
 Open the mod menu with **Z**, choose **Mod Configs**, and adjust the settings for the installed version. Settings changed on this screen remain drafts until you choose **Apply**, and **Done** becomes available only when there are no pending changes.
 
+> [!NOTE]
+> Stable guidance applies to **1.5.1**. Settings and transfer behavior marked Alpha cover **1.5.2-snapshot2**; read the [Alpha notice](Home) before upgrading.
+
 ## Settings
 
 | Setting | Default | Effect |
@@ -10,14 +13,30 @@ Open the mod menu with **Z**, choose **Mod Configs**, and adjust the settings fo
 | Now Playing Toast | On | Shows the mod's custom now-playing toast when playback starts or advances |
 | Playback Feedback | Chat | Chooses Chat, Overlay, or Off for textual playback feedback |
 | Playback Volume | 100% | Controls the volume of playback managed by this mod |
-| Keep Playing in Game Menu **(Alpha: 1.5.2-snapshot1)** | Off | Preserves the current music session when disconnecting from a world or server |
+| Keep Playing in Game Menu **(Alpha: since 1.5.2-snapshot1)** | Off | Preserves the current music session when disconnecting from a world or server |
+| Track Source **(Alpha: 1.5.2-snapshot2)** | Ogg Files on a new installation; Sound Events for existing data | Chooses which tracks and playlists newly opened screens and later commands use |
 
 Update checking does not install updates automatically. The Modrinth button remains the place to review and download a release.
+
+## Track Source (Alpha)
+
+Choose **Sound Events** or **Ogg Files** and press **Apply** before opening SingleTrack Mode or Playlist Mode.
+
+- **Sound Events** selects a registered event, which may choose among several sound files.
+- **Ogg Files** selects an individual OGG file from the enabled resources, even if no event refers to it.
+
+New installations default to Ogg Files. Existing settings and older mod data retain Sound Events until you choose otherwise. A valid source choice already saved in your settings is retained.
+
+The upper-left indicator shows the source captured by each browser. Changing the setting does not change an already-open browser, a saved playlist's source, or the running session. Return to the main mod menu and reopen the browser after changing sources.
+
+Playlists and custom names are separate for each source. A list or name may appear to be missing if you are browsing the other source. Switch back to view it; the preference does not convert or delete it.
+
+For an immediate command-based change, use [Track source commands](Commands-and-Keybinds#track-source-commands-alpha).
 
 ## Keep Playing in Game Menu (Alpha)
 
 > [!WARNING]
-> **Alpha — 1.5.2-snapshot1**
+> **Alpha — introduced in 1.5.2-snapshot1; available in snapshot2**
 > This setting is under development and may change or be removed. See the [Alpha notice](Home) before testing.
 
 To keep music playing while switching worlds or servers:
@@ -40,7 +59,7 @@ When the configuration draft differs from the applied settings, **Back** or Esc 
 - Esc cannot discard during the first three seconds on the warning screen;
 - after the countdown finishes, pressing Esc discards the draft directly instead of returning to the editor.
 
-Leaving a clean configuration screen does not show this warning.
+Leaving a clean configuration screen does not show this warning. After a successful Apply, later edits are compared with that latest applied state. Discarding them keeps the settings you last applied; imported settings and Reset to Defaults also remain drafts until applied.
 
 ## Playback Volume
 
@@ -51,6 +70,12 @@ The **Playback Volume** setting accepts whole percentages from 0% to 100%:
 - playback shortcuts are applied only during normal gameplay, not while a Minecraft screen is open.
 
 Changing the setting on the configuration screen edits the draft. Choose **Apply** to save it and update active playback. Shortcut changes update and save the applied configuration directly.
+
+### Minecraft volume controls (Alpha)
+
+In snapshot2, mod playback uses Minecraft's **Master Volume** together with the mod's **Playback Volume**. The MUSIC slider controls vanilla music rather than this mod's tracks, and keeps the value you set.
+
+Vanilla music waits while a mod session is active, including manual pause or a retained playlist waiting for world entry. Stopping or completing the mod session lets normal vanilla music scheduling continue.
 
 ## Configuration transfer
 
@@ -70,12 +95,14 @@ When a warning is shown, importing compatible settings leaves every skipped sett
 
 Playlist import and export controls are on the Playlist Mode screen.
 
-- Export includes playlist names, order, tracks, and modification metadata.
+- Export includes playlist names, order, tracks, and modification metadata. Snapshot2 exports both source groups regardless of the visible mode.
 - Import validates the entire transfer document before changing local data.
 - Recoverable problems are grouped on a warning screen before import.
-- Name collisions can be resolved by automatically renaming imported playlists.
+- Name collisions can be resolved by automatically renaming imported playlists. In snapshot2, names are compared only within the same source, using exact letter case; `Chill` and `chill` remain different names.
 - Malformed track entries can be skipped while compatible tracks and playlists continue to import.
 - An unrecoverable file error or a file with no importable playlist stops without replacing local data.
+
+In snapshot2, warning details appear under **Ogg Files** and **Sound Events** headings. A source with no warnings has no empty heading. Both groups' compatible lists are included when you confirm; the other source's lists become visible after switching sources and reopening Playlist Mode.
 
 The success toast reports the number of playlists imported. Importing a transfer file adds compatible content; it is not a command to erase every existing local playlist.
 
@@ -83,12 +110,14 @@ The success toast reports the number of playlists imported. Importing a transfer
 
 Track-name import and export controls are on the [Single Track Mode](SingleTrack-Mode#import-and-export-track-names) screen.
 
-- Export writes the custom names associated with full sound event IDs.
+- Export writes custom names associated with full resource IDs. Snapshot2 exports both source groups, regardless of the current SingleTrack Mode source.
 - Import validates the transfer file before changing local names.
 - An unreadable, empty, malformed, or wrong-mod file stops without changing local data.
 - Invalid or duplicate IDs, invalid names, same-namespace name conflicts, and replacements of local custom names are shown before compatible mappings are imported.
-- A mapping is not rejected merely because its sound event is absent from the currently enabled resource packs.
+- A mapping is not rejected merely because its resource is absent from the currently enabled packs.
 - If imported mappings cannot be saved, existing stored and in-memory names remain unchanged.
+
+In snapshot2, matching names in different sources do not conflict or overwrite each other. Warning details are grouped by source. Compatible names from both groups are imported together after confirmation; unknown imported source groups are skipped and listed in the preview.
 
 A successful import reports the number of names actually changed.
 
@@ -109,13 +138,13 @@ The mod stores its data below:
 <Minecraft game directory>/config/newcustommusicclientsideplayer/
 ```
 
-The current release uses:
+The data files are:
 
 | File | Purpose |
 | --- | --- |
 | `config.json` | Mod settings, including playback volume |
-| `playlists.json` | Saved playlists, track order, and modification time |
-| `track_names.json` | Local custom names keyed by full sound event ID |
+| `playlists.json` | Saved playlists, track order, and modification time; grouped by source in snapshot2 |
+| `track_names.json` | Local custom names keyed by full resource ID; grouped by source in snapshot2 |
 | `playback_volume.json.migrated` | Optional retired copy of the legacy volume file after a successful migration |
 
 The older `playback_volume.json` file is no longer the normal storage location. It may remain temporarily when migration cannot be completed safely.
@@ -138,3 +167,19 @@ An existing valid `playbackVolumePercent` in `config.json` remains authoritative
 Migration is silent and best-effort. If rewriting or renaming fails, successfully loaded settings remain usable in memory, the legacy source is not intentionally discarded, and migration can be attempted again on a later launch.
 
 The loader also fills missing known fields in an otherwise valid `config.json` with their current defaults. Valid existing fields and unknown future fields are preserved.
+
+### Snapshot2 playlists and custom names (Alpha)
+
+Before upgrading, close Minecraft and copy the entire mod configuration folder somewhere safe.
+
+Snapshot2 reads older playlist and custom-name data and migrates it automatically. Old unversioned lists and names stay in Sound Events; version 2 playlists keep their recorded source. The migration preserves a copy of the original file:
+
+| Original data | Migration archive |
+| --- | --- |
+| Legacy version 1 playlists | `playlists.json.migrated` |
+| Version 2 playlists | `playlists.json.v2.migrated` |
+| Legacy custom names | `track_names.json.migrated` |
+
+Snapshot2 saves and exports playlists in format version 3 and custom names in format version 2. It can import older compatible exports, placing legacy event-only data in Sound Events. Older mod versions may reject the newer exports or live files; keep the backup made before upgrading if you plan to return to an older version.
+
+If a migration or save reports an error, retain the original data and archives and follow [I cannot save or import my data](Troubleshooting#i-cannot-save-or-import-my-data). Do not delete a migration archive to force a retry.

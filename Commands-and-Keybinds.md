@@ -19,6 +19,23 @@ Change these under **Options → Controls → Key Binds → New Custom Music Cli
 
 The Up and Down Arrow volume shortcuts change the applied volume only while no Minecraft screen is open. They continue to use 5-percentage-point steps even though Mod Configurations supports every whole percentage from 0% to 100%.
 
+## Track source commands (Alpha)
+
+> [!NOTE]
+> These commands require **1.5.2-snapshot2**. Read the [Alpha notice](Home) before testing.
+
+```text
+/tracksource
+/tracksource sound_events
+/tracksource ogg_files
+```
+
+The first form reports the applied source. The other forms save and apply a source choice immediately, without requiring the configuration screen's Apply button.
+
+Single-track and playlist commands use the applied source when executed. Playlist creation, lookup, deletion, modification, and name suggestions use that source's lists. Sound Events and Ogg Files can each contain a playlist with the same name. Settings still waiting in a configuration draft do not affect commands.
+
+A started session keeps its source even if you change the preference later. An already-open browser or editor also keeps its captured source; reopen it to use the new preference.
+
 ## Single-track commands
 
 `/cplaysound` and `/playtrack` are aliases.
@@ -36,13 +53,22 @@ Supported forms include:
 /cplaysound "namespace:sound" true 1.25
 ```
 
-- `sound` is a complete sound event ID. A custom display name may replace the path when it resolves to exactly one track in that namespace.
+- Use the complete sound event ID in stable 1.5.1 or Sound Events mode. In snapshot2's Ogg Files mode, use the full file ID, including `sounds/` and `.ogg`. A custom display name may replace the path when it resolves to exactly one track in that namespace.
 - Quoting the complete token is recommended and is required when it contains spaces or other characters that Brigadier cannot read as one unquoted argument.
 - `loop` accepts `true` or `false` and defaults to `false`.
 - `pitch` is a finite, non-negative number and defaults to `1.0`.
-- If a display name is ambiguous, use the original full sound event ID.
+- If a display name is ambiguous, use the original full resource ID.
 
-Command suggestions search full IDs, local paths, and custom display names.
+Command suggestions search full IDs, local paths, and custom display names. In snapshot2, a displayed default name can also identify a track when the match is unique within the namespace.
+
+For example, a pack file at `assets/chinesesong/sounds/album/song.ogg` can be selected in Ogg Files mode with:
+
+```text
+/tracksource ogg_files
+/playtrack "chinesesong:sounds/album/song.ogg"
+```
+
+Switch back with `/tracksource sound_events` before using a sound-event ID.
 
 <img width="854" height="480" alt="Single-track command example" src="https://github.com/user-attachments/assets/85c8e0fd-672e-40b5-bc62-58e0e9f61aea" />
 
@@ -58,7 +84,7 @@ Command suggestions search full IDs, local paths, and custom display names.
 /cplaylist create <playlistName>
 ```
 
-Creates a new empty playlist. The trimmed name must be non-empty, no longer than 50 characters, and must not exactly match an existing playlist name.
+Creates a new empty playlist. The trimmed name must be non-empty and no longer than 50 characters. An exact duplicate name is rejected; in snapshot2, the duplicate check applies only to the current source.
 
 ### Delete
 
@@ -66,7 +92,7 @@ Creates a new empty playlist. The trimmed name must be non-empty, no longer than
 /cplaylist delete <playlistName>
 ```
 
-Permanently deletes the named playlist.
+Permanently deletes the named playlist. In snapshot2, only the current source's list is deleted; a same-named list in the other source is retained.
 
 ### Modify
 
@@ -74,7 +100,7 @@ Permanently deletes the named playlist.
 /cplaylist modify <playlistName>
 ```
 
-Opens the graphical editor for the named playlist.
+Opens the graphical editor for the named playlist. In snapshot2, the editor keeps the source selected when this command runs, including when saving or renaming later.
 
 ### Play
 

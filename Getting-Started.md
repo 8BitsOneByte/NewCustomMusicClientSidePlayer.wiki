@@ -1,14 +1,15 @@
 # Getting Started
 
-This guide covers the latest stable release, **1.5.1**, for **Minecraft 26.3**. The mod runs entirely on the client; a server does not need to install it.
+This guide covers stable **1.5.1** and the marked Alpha features in **1.5.2-snapshot2**, for **Minecraft 26.3**. The mod runs entirely on the client; a server does not need to install it.
 
 ## Requirements
 
 - Minecraft 26.3
+- Java 25 or newer
 - Fabric Loader 0.19.5 or newer
 - Fabric API for Minecraft 26.3
-- New Custom Music Client Side Player 1.5.1, or 1.5.2-snapshot1 for the Alpha features
-- A resource pack that exposes music through valid Minecraft sound events
+- New Custom Music Client Side Player 1.5.1, or 1.5.2-snapshot2 for the Alpha features
+- A resource pack with registered sound events, or OGG files for snapshot2's **Ogg Files** mode
 
 Use matching versions from the [Modrinth versions page](https://modrinth.com/mod/new-custom-music-client-side-player/versions). A file for a different Minecraft version may not load.
 
@@ -36,7 +37,7 @@ The default key for the mod menu is **Z**. The arrow keys control volume and pla
 
 Press **Z** to open the main menu. The current menu provides:
 
-- **SingleTrack Mode** — browse and play one sound event;
+- **SingleTrack Mode** — browse and play one track;
 - **Playlist Mode** — create, edit, and play persistent playlists;
 - links to Modrinth, the source code, and the issue tracker;
 - **Mod Configs** — playback volume, update checks, and playback-feedback settings;
@@ -52,11 +53,15 @@ When upgrading from an earlier version, existing playback-volume settings are mi
 
 ## Choose a playback mode
 
-- Use [Single Track Mode](SingleTrack-Mode) when you want to search the currently loaded sound events and play one immediately.
+- Use [Single Track Mode](SingleTrack-Mode) to find and play one track immediately.
 - Use [Playlist Mode](Playlist-Mode) when you want an ordered collection that persists between game sessions.
 
 Starting a new single-track or playlist session replaces the mod's current playback session. Resource-pack reloads and closing the client stop mod-managed playback.
 
 > [!WARNING]
-> **Alpha — 1.5.2-snapshot1**
-> The Alpha provides [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu-alpha) to continue an existing session after disconnecting. Alpha features may change or be removed; see the [Alpha notice](Home) before testing.
+> **Alpha — 1.5.2-snapshot2**
+> Back up your mod data before testing; see the [Alpha notice](Home). In **Mod Configs**, choose **Track Source**, select **Sound Events** or **Ogg Files**, and choose **Apply** before opening a browser. A fresh installation starts in Ogg Files mode; an existing installation keeps Sound Events until you change it.
+
+The source indicator at the upper left shows which mode a snapshot2 browser is using. Each browser keeps the source it had when opened. After changing the setting, return to the main mod menu and reopen the browser to use the new source.
+
+To continue an existing session after disconnecting, enable [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu-alpha).
