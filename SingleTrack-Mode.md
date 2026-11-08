@@ -1,16 +1,16 @@
 # Single Track Mode
 
-Open the mod menu with **Z**, then choose **SingleTrack Mode**. Stable 1.5.1 lists registered sound events. In **1.5.2-snapshot2**, the Alpha also lets you select individual OGG files.
+Open the mod menu with **Z**, then choose **SingleTrack Mode**. Stable 1.5.1 lists registered sound events. In **1.5.2-beta1**, the Beta also lets you select individual OGG files.
 
 > [!WARNING]
-> **Alpha — 1.5.2-snapshot2**
-> Direct OGG browsing, source-specific names, and search highlighting require snapshot2. Read the [Alpha notice](Home) and back up your mod data before upgrading.
+> **Beta — 1.5.2-beta1**
+> The beta includes direct OGG browsing, source-specific names, and search highlighting. Read the [Beta notice](Home) and back up your mod data before upgrading.
 
 <img width="854" height="480" alt="Single Track Mode sound-event browser" src="https://github.com/user-attachments/assets/efb94247-416d-4cc7-a8df-367993d86ccf" />
 
 *Screenshot from an earlier version. The namespace selector and bottom-button layout have changed in newer releases.*
 
-## Choose a track source (Alpha)
+## Choose a track source (Beta)
 
 Set **Mod Configs → Track Source** to **Sound Events** or **Ogg Files**, then choose **Apply** and open SingleTrack Mode. You can also use `/tracksource sound_events` or `/tracksource ogg_files`.
 
@@ -29,13 +29,19 @@ Check the two-line **Track Source** indicator at the upper left: Sound Events is
 
 The bottom actions use a two-by-two layout. From upper left to lower right, they are **Play Selected Track**, **Rename Track**, **Restore Default Name**, and **Back**. Play and Rename require a selected track; Restore additionally requires that the selected track currently have a custom name.
 
-In snapshot2, matching text in the visible name is green. Search ignores letter case and treats punctuation as ordinary text. All occurrences are highlighted, including overlapping matches. A renamed track can match its original path even when that path is hidden; its custom name stays unchanged if the visible name has no match.
+In beta1, matching text in the visible name is green. Search ignores letter case and treats punctuation as ordinary text. All occurrences are highlighted, including overlapping matches. A renamed track can match its original path even when that path is hidden; its custom name stays unchanged if the visible name has no match.
 
 The default pitch is `1.0`. Pitch must be a finite, non-negative number. The playback-status text displays pitch within Minecraft's conventional `0.5`–`2.0` range even if a more extreme non-negative value was entered.
 
 <img width="854" height="480" alt="Single-track loop and playback confirmation screen" src="https://github.com/user-attachments/assets/baf89161-c139-48be-b139-21227b990273" />
 
 *Screenshot from an earlier version. Newer releases also provide a pitch field.*
+
+### Long names (Beta)
+
+In beta1, a name that extends beyond its row is visually clipped at the boundary, without an ellipsis. Hover over the visible name to read the complete text. The tooltip keeps yellow custom-name text and green search matches, including matches beyond the clipped part. Names that fit completely do not need this tooltip.
+
+The visible area follows the row boundary and any scrollbar that overlaps it. When no scrollbar is shown, no extra space is reserved for one. Display size also depends on your GUI scale and active font.
 
 ## Namespaces and sound IDs
 
@@ -77,9 +83,9 @@ A sound event's default name is derived from the last part of its ID. For exampl
 
 Custom names are associated with the original full resource ID. If a resource-pack author changes that ID, the old name mapping does not automatically move to the new entry.
 
-In snapshot2, custom names are yellow in both source modes, including the row number. Green search matches take precedence within the name.
+In beta1, custom names are yellow in both source modes, including the row number. Green search matches take precedence within the name.
 
-### Names in Ogg Files mode (Alpha)
+### Names in Ogg Files mode (Beta)
 
 OGG rows normally show the filename without `.ogg`. For example, `example:sounds/album/home.ogg` displays as `home`. If two files in the same namespace share a filename, both show their full paths, such as `sounds/album/home.ogg` and `sounds/menu/home.ogg`. The same filename in another namespace does not cause this expansion.
 
@@ -91,11 +97,11 @@ Sound-event and OGG custom names are separate. The same custom name can be used 
 
 ## Playback feedback
 
-Depending on [Mod Configurations](Configuration-and-Data-Transfer#settings), starting a track can display a custom now-playing toast and either chat, overlay, or no textual feedback. The feedback includes the namespace, displayed track name, loop state, and pitch where appropriate.
+Depending on [Mod Configurations](Configuration-and-Data-Transfer#settings), starting a track can display a custom now-playing toast and either chat, overlay, or no textual feedback. The feedback includes the namespace, displayed track name, loop state, and pitch where appropriate. In beta1, [Now Playing Toast → ON++](Configuration-and-Data-Transfer#now-playing-toast-beta) also keeps the current title at the upper right of the pause menu; manually pausing playback hides the music hints.
 
 ## Use commands instead
 
-`/cplaysound` and `/playtrack` are aliases. Commands support the original resource ID, custom display names within a namespace, loop selection, and pitch. In snapshot2, they use the currently applied Track Source. See [Commands and Keybinds](Commands-and-Keybinds#single-track-commands).
+`/cplaysound` and `/playtrack` are aliases. Commands support the original resource ID, custom display names within a namespace, loop selection, and pitch. In beta1, they use the currently applied Track Source. See [Commands and Keybinds](Commands-and-Keybinds#single-track-commands).
 
 ## Import and export track names
 
@@ -109,4 +115,4 @@ Import and export icon buttons beside the search field transfer all custom track
 
 The operating-system file dialog requires Minecraft fullscreen mode to be disabled. See [Configuration and Data Transfer](Configuration-and-Data-Transfer#track-name-transfer) for import behavior and file locations.
 
-In snapshot2, name exports contain **both** source groups, regardless of the browser's current mode. Import warnings are grouped by source, and confirming imports the compatible names from both groups. A name in one source does not overwrite the other source's mapping. See [Track-name transfer](Configuration-and-Data-Transfer#track-name-transfer) for compatibility details.
+In beta1, name exports contain **both** source groups, regardless of the browser's current mode. Import warnings are grouped by source, and confirming imports the compatible names from both groups. A name in one source does not overwrite the other source's mapping. See [Track-name transfer](Configuration-and-Data-Transfer#track-name-transfer) for compatibility details.

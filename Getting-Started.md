@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide covers stable **1.5.1** and the marked Alpha features in **1.5.2-snapshot2**, for **Minecraft 26.3**. The mod runs entirely on the client; a server does not need to install it.
+This guide covers stable **1.5.1** and the marked Beta features in **1.5.2-beta1**, for **Minecraft 26.3**. The mod runs entirely on the client; a server does not need to install it.
 
 ## Requirements
 
@@ -8,8 +8,8 @@ This guide covers stable **1.5.1** and the marked Alpha features in **1.5.2-snap
 - Java 25 or newer
 - Fabric Loader 0.19.5 or newer
 - Fabric API for Minecraft 26.3
-- New Custom Music Client Side Player 1.5.1, or 1.5.2-snapshot2 for the Alpha features
-- A resource pack with registered sound events, or OGG files for snapshot2's **Ogg Files** mode
+- New Custom Music Client Side Player 1.5.1, or 1.5.2-beta1 for the Beta features
+- A resource pack with registered sound events, or OGG files for beta1's **Ogg Files** mode
 
 Use matching versions from the [Modrinth versions page](https://modrinth.com/mod/new-custom-music-client-side-player/versions). A file for a different Minecraft version may not load.
 
@@ -59,9 +59,9 @@ When upgrading from an earlier version, existing playback-volume settings are mi
 Starting a new single-track or playlist session replaces the mod's current playback session. Resource-pack reloads and closing the client stop mod-managed playback.
 
 > [!WARNING]
-> **Alpha — 1.5.2-snapshot2**
-> Back up your mod data before testing; see the [Alpha notice](Home). In **Mod Configs**, choose **Track Source**, select **Sound Events** or **Ogg Files**, and choose **Apply** before opening a browser. A fresh installation starts in Ogg Files mode; an existing installation keeps Sound Events until you change it.
+> **Beta — 1.5.2-beta1**
+> Back up your mod data before testing; see the [Beta notice](Home). In **Mod Configs**, choose **Track Source**, select **Sound Events** or **Ogg Files**, and choose **Apply** before opening a browser. A fresh installation starts in Ogg Files mode; an existing installation keeps Sound Events until you change it.
 
-The source indicator at the upper left shows which mode a snapshot2 browser is using. Each browser keeps the source it had when opened. After changing the setting, return to the main mod menu and reopen the browser to use the new source.
+The source indicator at the upper left shows which mode a beta1 browser is using. Each browser keeps the source it had when opened. After changing the setting, return to the main mod menu and reopen the browser to use the new source.
 
-To continue an existing session after disconnecting, enable [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu-alpha).
+To continue an existing session after disconnecting, enable [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu-beta).

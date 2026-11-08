@@ -1,11 +1,11 @@
 # Troubleshooting
 
-Start with the symptom you notice below. Stable guidance covers **1.5.1**; source-selection and migration guidance marked Alpha applies to **1.5.2-snapshot2**. See the [Alpha notice](Home) before testing a snapshot.
+Start with the symptom you notice below. Stable guidance covers **1.5.1**; source-selection and migration guidance marked Beta applies to **1.5.2-beta1**. See the [Beta notice](Home) before testing the beta.
 
 ## No tracks appear
 
 1. Clear the search field and check the namespace selector.
-2. In snapshot2, check the upper-left **Track Source** indicator. Choose **Ogg Files** if you want to browse files that have no registered sound event. Change the setting in Mod Configs, choose **Apply**, and reopen the browser.
+2. In beta1, check the upper-left **Track Source** indicator. Choose **Ogg Files** if you want to browse files that have no registered sound event. Change the setting in Mod Configs, choose **Apply**, and reopen the browser.
 3. Check that the resource pack is enabled for this Minecraft profile and targets your Minecraft version.
 4. Check that its audio is Ogg Vorbis and is stored under `assets/<namespace>/sounds/` using valid resource paths.
 5. In stable 1.5.1 or Sound Events mode, the pack must register selectable events in `assets/<namespace>/sounds.json`.
@@ -17,7 +17,7 @@ See [Resource Pack Guide](Resource-Pack-Guide) for examples of both event and fi
 
 First check that you launched the same Minecraft profile and game directory as before. Each installation has its own mod data.
 
-In snapshot2, check **Track Source** next. Sound Events and Ogg Files have separate playlists and custom names. Change to the other source, choose **Apply**, and reopen the browser. Older event-only data belongs to Sound Events; changing the preference does not move or delete it. Clear the playlist search field as well.
+In beta1, check **Track Source** next. Sound Events and Ogg Files have separate playlists and custom names. Change to the other source, choose **Apply**, and reopen the browser. Older event-only data belongs to Sound Events; changing the preference does not move or delete it. Clear the playlist search field as well.
 
 If a list is present but its tracks have default names, check whether their full resource IDs or namespaces changed with a pack update. Custom names belong to the original IDs and source. Restoring a default name also removes that resource's custom mapping.
 
@@ -27,7 +27,7 @@ If the data is still missing, keep the live files, migration archives, and any p
 
 1. Enter a world before starting a new session.
 2. Raise Minecraft's **Master Volume** and the mod's **Playback Volume**. Use **Up Arrow** with screens closed, or change Playback Volume in Mod Configs and choose **Apply**.
-3. In snapshot2, check that the ID belongs to the selected Track Source. An event ID such as `example:song` and a file ID such as `example:sounds/song.ogg` select different resources.
+3. In beta1, check that the ID belongs to the selected Track Source. An event ID such as `example:song` and a file ID such as `example:sounds/song.ogg` select different resources.
 4. Check that the supplying pack is enabled. After editing a pack, reload resources and select the track again.
 5. Try the complete resource ID with `/playtrack "namespace:path"` in the matching source to rule out an ambiguous display name.
 6. Check the client log for an audio-loading error if the entry still cannot play. A listed file must also contain audio Minecraft can decode.
@@ -36,7 +36,7 @@ Starting another mod session replaces the previous one. Resource reloads and clo
 
 ## The Music volume slider does not change this mod's volume
 
-In snapshot2, adjust **Mod Configs → Playback Volume**, then choose **Apply**, or use the Up/Down Arrow shortcuts during gameplay. **Master Volume** also affects mod playback. Minecraft's **Music** slider controls vanilla music.
+In beta1, adjust **Mod Configs → Playback Volume**, then choose **Apply**, or use the Up/Down Arrow shortcuts during gameplay. **Master Volume** also affects mod playback. Minecraft's **Music** slider controls vanilla music.
 
 Vanilla music waits while a mod session is active, including manual pause or a retained playlist between tracks. Use `/stopsong` to end the session; normal vanilla music scheduling can then continue, which need not mean a vanilla track starts immediately.
 
@@ -46,21 +46,37 @@ First check the selected source and full resource ID rather than relying only on
 
 In Sound Events mode, one event may choose among several sound files. The same event can therefore play a different song on another attempt. A Minecraft or resource-pack update, or a change in pack priority, can also change what that event plays. A custom name changes the label rather than choosing a particular audio file.
 
-To select one song consistently, use an event that refers only to that song, or select its exact file in snapshot2's **Ogg Files** mode. Direct file selection still uses the enabled packs: if a higher-priority pack replaces the same full file ID, that replacement is what plays.
+To select one song consistently, use an event that refers only to that song, or select its exact file in beta1's **Ogg Files** mode. Direct file selection still uses the enabled packs: if a higher-priority pack replaces the same full file ID, that replacement is what plays.
 
 Playlist and custom-name exports do not contain the audio. Compare the Minecraft version, pack versions, enabled packs, pack order, and full resource IDs between installations. See [Resource Pack Guide](Resource-Pack-Guide).
 
 ## A track name is shown as a long path
 
-In snapshot2's Ogg Files mode, files with the same filename in one namespace display their full paths so you can tell them apart. For example, `sounds/album/home.ogg` and `sounds/menu/home.ogg` are separate files even though both end in `home.ogg`.
+In beta1's Ogg Files mode, files with the same filename in one namespace display their full paths so you can tell them apart. For example, `sounds/album/home.ogg` and `sounds/menu/home.ogg` are separate files even though both end in `home.ogg`.
 
-Searching does not remove that distinction, and changing one file's custom name does not make the other file's path shorten. To use a shorter label, select the track and choose **Rename Track**. See [OGG display names](SingleTrack-Mode#names-in-ogg-files-mode-alpha).
+Searching does not remove that distinction, and changing one file's custom name does not make the other file's path shorten. To use a shorter label, select the track and choose **Rename Track**. See [OGG display names](SingleTrack-Mode#names-in-ogg-files-mode-beta).
+
+## Names stop at the edge of a list
+
+In beta1, playlist and track names are clipped to their row boundaries rather than shortened with an ellipsis. Hover over the visible part of a clipped name to read it in full. The tooltip retains yellow custom names and, where search applies, green matches.
+
+A visible scrollbar also clips text if it overlaps the row. No extra scrollbar space is reserved when the bar is absent, and a fully visible name has no full-name tooltip. In the playlist editor, search highlighting applies to the available tracks on the left; the saved playlist on the right keeps its normal colors.
+
+If a name extends outside a row, a clipped name has no tooltip, or the tooltip colors look wrong, include a screenshot, GUI scale, language, and any custom-font resource packs in a [bug report](#reporting-a-bug).
+
+## No music title appears in the pause menu
+
+In beta1, open **Mod Configs**, set **Now Playing Toast** to **ON++**, and choose **Apply**. **ON** provides only the temporary song-start toast; **OFF** disables both music hints.
+
+Check that the mod has a current track and that you have not manually paused it with **Y** or `/pause`. Resume manually paused playback, then reopen the pause menu. Opening Minecraft's pause menu itself does not apply the mod's manual-pause state.
+
+The persistent title clears when playback stops or ends. A playlist waiting to start its next track has no current title. Resuming a manually paused track restores the ON++ pause-menu title without triggering another temporary song-start toast. Chat and overlay messages use the separate **Playback Feedback** setting.
 
 ## A search result is not green
 
-In snapshot2, searches can match the original resource path or the displayed name, but only matches inside the visible name are colored green. A renamed track can be found through a hidden path while its visible custom name stays yellow. Empty or whitespace-only searches do not highlight anything.
+In beta1, searches can match the original resource path or the displayed name, but only matches inside the visible name are colored green. A renamed track can be found through a hidden path while its visible custom name stays yellow. Empty or whitespace-only searches do not highlight anything.
 
-In the playlist editor, the search filters and highlights the available tracks on the left. The saved playlist on the right keeps its current contents and colors.
+In the playlist editor, the search filters and highlights the available tracks on the left. The saved playlist on the right keeps its current contents and colors. In beta1, a match beyond the clipped part of a name can be seen in its full-name tooltip; a match found only in the hidden resource path still does not color the displayed name.
 
 ## A playlist has dark rows or Start Playing is disabled
 
@@ -68,7 +84,7 @@ Hover an affected row or **Start Playing** to read its tooltip. Then check:
 
 1. Is the playlist empty, or is its starting index outside the saved list?
 2. Is the pack supplying a dark row enabled, with the same namespace and resource path as before?
-3. In snapshot2, are you managing the expected source? An event and an OGG file are different playlist entries.
+3. In beta1, are you managing the expected source? An event and an OGG file are different playlist entries.
 4. With Loop off, is there a playable track at or after the selected start position? Try an earlier start or enable Loop to allow wrapping.
 
 Unavailable entries remain saved and are skipped during playback where possible. Re-enable the matching pack, or edit the playlist to replace IDs changed by the pack author.
@@ -85,7 +101,7 @@ Non-looping playlists do not wrap at their ends. Enable Loop if you want circula
 
 Pausing Minecraft lets the current mod track continue. If it finishes while the game is paused, the playlist waits for the game to resume before advancing.
 
-Use **Y** during gameplay or `/pause` to apply the mod's own pause state. `/resume` resumes a session paused by the mod. For playback after disconnecting, see [Playback between worlds and servers](Playlist-Mode#playback-between-worlds-and-servers-alpha).
+Use **Y** during gameplay or `/pause` to apply the mod's own pause state. `/resume` resumes a session paused by the mod. For playback after disconnecting, see [Playback between worlds and servers](Playlist-Mode#playback-between-worlds-and-servers-beta).
 
 ## Wind or other game sounds keep playing
 
@@ -93,13 +109,13 @@ If you keep hearing elytra wind, rumbling, ambient loops, or other world sounds 
 
 Versions before **1.5.2-snapshot1** have a known bug that can leave sounds from the previous world playing while a mod music session is active. This can affect elytra wind, ambient loops, minecart sounds, and entity-bound sounds.
 
-Use **1.5.2-snapshot1** or a newer compatible release containing the fix. Snapshot1 is an Alpha release; read the [Alpha notice](Home) before installing a snapshot.
+Use **1.5.2-beta1** or a newer compatible release containing the fix. Read the [Beta notice](Home) before installing a beta.
 
 ## I hear a burst of noise when closing a chest or another screen
 
 Check whether you had paused the mod's music before opening the screen. Versions before **1.5.2-snapshot1** have a known bug where closing a chest or another screen can briefly resume manually paused music. That short burst may sound like an unexpected noise.
 
-Use **1.5.2-snapshot1** or a newer compatible release containing the fix. Snapshot1 is an Alpha release; read the [Alpha notice](Home) before installing a snapshot.
+Use **1.5.2-beta1** or a newer compatible release containing the fix. Read the [Beta notice](Home) before installing a beta.
 
 ## Import or export is disabled
 
@@ -118,11 +134,11 @@ Canceling the file dialog makes no changes.
 
 Read the displayed categories before confirming. A warning preview lets you import compatible content while skipping invalid entries or reviewing replacements. An error screen stops the operation without applying the preview.
 
-In snapshot2, playlist and name warnings are grouped by source. A heading appears only if that source has warnings; clean content from the other source can still be included in the import. Switch sources afterward to view everything imported.
+In beta1, playlist and name warnings are grouped by source. A heading appears only if that source has warnings; clean content from the other source can still be included in the import. Switch sources afterward to view everything imported.
 
 Playlist names that already exist in the same source can receive numeric suffixes. A same-named playlist in the other source does not cause a collision. Track-name replacements apply to the matching source only.
 
-If the error says the file version is unsupported, check which mod version exported it. Snapshot2 exports playlists in format version 3 and custom names in format version 2. Use a compatible mod version to import them; changing the version number by hand does not convert the data.
+If the error says the file version is unsupported, check which mod version exported it. Beta1 exports playlists in format version 3 and custom names in format version 2. Use a compatible mod version to import them; changing the version number by hand does not convert the data.
 
 See [Configuration and Data Transfer](Configuration-and-Data-Transfer) for supported transfer behavior.
 
@@ -130,13 +146,13 @@ See [Configuration and Data Transfer](Configuration-and-Data-Transfer) for suppo
 
 Keep the original files and migration archives. Close Minecraft and back up `config/newcustommusicclientsideplayer/` before making changes outside the game.
 
-Check that the game directory is writable, the disk has space, and another program is not locking or editing the file. In snapshot2, an externally changed live file can cause a save to be rejected rather than overwrite that change. Close any external editor and restart Minecraft to reload the saved data before retrying.
+Check that the game directory is writable, the disk has space, and another program is not locking or editing the file. In beta1, an externally changed live file can cause a save to be rejected rather than overwrite that change. Close any external editor and restart Minecraft to reload the saved data before retrying.
 
 If migration still fails, retain both the live file and its `.migrated` or `.v2.migrated` archive for diagnosis. Do not replace an unreadable file with an empty one or remove an archive just to bypass an error. Include the client log and exact screen message in a bug report.
 
 ## Configuration changes do not take effect
 
-Choose **Apply** after changing settings or importing a configuration. The screen keeps changes as a draft until Apply saves them successfully. In snapshot2, Track Source changes affect newly opened browsers and later commands; return to the main mod menu and reopen the browser if it still shows the old source.
+Choose **Apply** after changing settings or importing a configuration. The screen keeps changes as a draft until Apply saves them successfully. In beta1, Track Source changes affect newly opened browsers and later commands; return to the main mod menu and reopen the browser if it still shows the old source.
 
 Back or Esc opens an unapplied-changes warning when there are pending edits. **Keep Editing** returns to the same draft; **Discard Changes** leaves without applying it. Esc cannot discard during the first three seconds on the warning screen. After the countdown, Esc discards directly.
 
@@ -152,11 +168,12 @@ Updates are never installed automatically. Review compatible releases on [Modrin
 
 If the problem persists, open an issue on the [GitHub issue tracker](https://github.com/8BitsOneByte/NewCustomMusicClientSidePlayer/issues) and include:
 
-- Minecraft, Fabric Loader, Fabric API, and mod versions, including the exact snapshot number;
+- Minecraft, Fabric Loader, Fabric API, and mod versions, including the exact beta or snapshot number;
 - the steps to reproduce the symptom, what you expected, and what actually happened;
-- in snapshot2, the Track Source and the full event or file ID involved;
+- in beta1, the Track Source and the full event or file ID involved;
 - enabled resource packs, their versions and order, and other installed mods;
 - relevant client logs, crash reports, or screenshots with private information removed;
+- for name, tooltip, or pause-menu display problems, your GUI scale, language, font/resource packs, and the Now Playing Toast mode;
 - for transfer or migration problems, the source mod version and a small export that reproduces the problem, when possible.
 
 For freezes, crashes, or unusual memory use with large packs, include when the problem starts, whether it follows a resource reload, and the pack combination that triggers it. Keep your original data and backups while gathering a smaller example.

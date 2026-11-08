@@ -3,10 +3,10 @@
 Playlist Mode stores ordered collections of tracks for reuse between Minecraft sessions. Open the mod menu with **Z**, then choose **Playlist Mode**. Stable 1.5.1 uses sound events.
 
 > [!WARNING]
-> **Alpha — 1.5.2-snapshot2**
-> The Alpha supports separate sound-event and OGG playlists. Back up your mod data before upgrading; see the [Alpha notice](Home) and [migration guide](Configuration-and-Data-Transfer#snapshot2-playlists-and-custom-names-alpha).
+> **Beta — 1.5.2-beta1**
+> The Beta supports separate sound-event and OGG playlists. Back up your mod data before upgrading; see the [Beta notice](Home) and [migration guide](Configuration-and-Data-Transfer#152-playlists-and-custom-names-beta).
 
-## Choose a playlist source (Alpha)
+## Choose a playlist source (Beta)
 
 Set **Mod Configs → Track Source**, choose **Apply**, and open Playlist Mode. The indicator at the upper left shows **Sound Events** in green or **Ogg Files** in gold. Only playlists belonging to that source appear.
 
@@ -39,13 +39,15 @@ Graphical create and rename screens trim names, require 1–50 characters, and c
 - playlist import treats only an exact name collision as occupied and keeps its existing automatic numeric-suffix behavior for that collision;
 - a case-only difference does not cause an imported playlist to be renamed automatically.
 
-In snapshot2, these checks apply separately to each source. You can create `Chill` in Sound Events and another `Chill` in Ogg Files. Their tracks, saved order, renames, and deletions remain independent.
+In beta1, these checks apply separately to each source. You can create `Chill` in Sound Events and another `Chill` in Ogg Files. Their tracks, saved order, renames, and deletions remain independent.
 
 Commands identify existing playlists by their exact saved spelling in the currently applied source, so using command suggestions is recommended.
 
+In beta1, long playlist names are clipped at the row boundary without an ellipsis. Hover over the visible name to read the complete name, with matching search text still highlighted in green. A name that fits completely has no full-name tooltip.
+
 ## Edit tracks
 
-The editor shows available tracks on the left and the saved playlist order on the right. In snapshot2, the available tracks come from the editor's source.
+The editor shows available tracks on the left and the saved playlist order on the right. In beta1, the available tracks come from the editor's source.
 
 1. Choose a namespace from the drop-down selector below the lists.
 2. Search the available side by resource path or displayed track name.
@@ -53,6 +55,8 @@ The editor shows available tracks on the left and the saved playlist order on th
 4. Click a playlist track's left-arrow icon to remove it.
 5. Use the row controls to move playlist tracks up or down.
 6. Choose **Done** to save. You can also rename the playlist from this screen.
+
+Use the arrow regions on each track icon to add, remove, or reorder it. Hovering a name lets you inspect it without using an icon control. In beta1, both columns clip long track names at their row boundaries. Hover over a clipped name to read it in full. Custom names remain yellow; search matches remain green in the available-track column and its full-name tooltip. The saved playlist column keeps its ordinary name colors.
 
 <img width="854" height="480" alt="Editing a playlist with sounds from a selected namespace" src="https://github.com/user-attachments/assets/785ee202-a789-4b15-a2d6-21f67c38dbdd" />
 
@@ -62,13 +66,13 @@ The editor shows available tracks on the left and the saved playlist order on th
 
 Choose **Done** to save changed track contents. Saving changes or confirming a playlist rename reloads client resources, which stops an active mod playback session. Esc leaves the editor without saving its pending track edits.
 
-In snapshot2, the available OGG list uses the [single-track filename and path rules](SingleTrack-Mode#names-in-ogg-files-mode-alpha). The playlist on the right keeps your chosen order. Custom names are yellow on both sides, and visible search matches in the available list are green. The playlist-name search on the management screen also highlights matches in green.
+In beta1, the available OGG list uses the [single-track filename and path rules](SingleTrack-Mode#names-in-ogg-files-mode-beta). The playlist on the right keeps your chosen order. Custom names are yellow on both sides, and visible search matches in the available list are green. The playlist-name search on the management screen also highlights matches in green.
 
 ## View tracks without editing the playlist
 
 Hover a playlist's icon and click its view arrow to open **View Playlist Tracks**. You can inspect its saved order and rename a selected track locally. Renaming a track updates its display name wherever that same resource is used; it does not change the playlist's track ID or order.
 
-In snapshot2, this view and the playback preview use the playlist's source-specific names. Custom names are yellow, and the row description identifies a sound event or a music file.
+In beta1, this view and the playback preview use the playlist's source-specific names. Custom names are yellow, and the row description identifies a sound event or a music file. Long names are clipped within the row; hover the visible name for its complete text. On an unavailable row, hovering a clipped name shows the full name, while hovering the icon or the rest of the row shows the availability warning.
 
 ## Configure playback
 
@@ -77,6 +81,8 @@ Select a playlist and choose **Play Selected List**. This action remains availab
 - **Start index** — a 1-based position; blank means track 1;
 - **Loop** — wraps the playlist at its ends;
 - **Shuffle** — randomizes playlist order and requires loop mode.
+
+In beta1, the preview on the left clips track names at the inside of the selection frame. Hover a clipped name to read it in full, keeping custom names yellow. A visible scrollbar also limits the name's visible width when it overlaps the row; without a scrollbar, no extra scrollbar space is reserved.
 
 When shuffle is enabled with no start index entered, the mod chooses a random playable starting track. When loop is disabled, playback stops after reaching the end and cannot shuffle.
 
@@ -104,7 +110,7 @@ The screen updates this availability as its playback settings change. Command-ba
 
 ## Import and export
 
-Use the import and export icon buttons on the playlist-management screen. Export creates a mod-generated `.txt` transfer file containing playlist names, track order, and metadata. In snapshot2, it includes both source groups, even when only one source is currently shown.
+Use the import and export icon buttons on the playlist-management screen. Export creates a mod-generated `.txt` transfer file containing playlist names, track order, and metadata. In beta1, it includes both source groups, even when only one source is currently shown.
 
 Import is previewed before data is written:
 
@@ -112,16 +118,18 @@ Import is previewed before data is written:
 - if nothing can be imported, the operation stops without changing local playlists;
 - recoverable issues are grouped on a warning screen;
 - compatible playlists can still be imported;
-- conflicting names may be renamed automatically instead of overwriting the local playlist; in snapshot2, only names in the same source conflict;
+- conflicting names may be renamed automatically instead of overwriting the local playlist; in beta1, only names in the same source conflict;
 - invalid track entries may be skipped while valid entries in the same playlist are kept.
 
-In snapshot2, warning details are grouped by source; sources without warnings have no empty section. Confirming imports compatible playlists from both sources. Switch Track Source and reopen Playlist Mode to see lists imported into the other source.
+In beta1, warning details are grouped by source; sources without warnings have no empty section. Confirming imports compatible playlists from both sources. Switch Track Source and reopen Playlist Mode to see lists imported into the other source.
 
 The operating-system file dialog requires fullscreen mode to be disabled.
 
 See [Configuration and Data Transfer](Configuration-and-Data-Transfer#playlist-transfer) for storage and safety notes.
 
 ## Playlist controls while playing
+
+In beta1, [Now Playing Toast → ON++](Configuration-and-Data-Transfer#now-playing-toast-beta) shows the current playlist track at the upper right of the pause menu. The title changes with the current track and hides during manual pause or while the playlist has no current track.
 
 - **Left Arrow** — previous playlist track
 - **Right Arrow** — next playlist track
@@ -134,18 +142,18 @@ The previous/next keys and skip commands affect only playlist playback. Non-loop
 
 For command syntax, see [Commands and Keybinds](Commands-and-Keybinds#playlist-commands).
 
-## Playback between worlds and servers (Alpha)
+## Playback between worlds and servers (Beta)
 
 > [!WARNING]
-> **Alpha — introduced in 1.5.2-snapshot1; updated guidance for snapshot2**
-> This behavior is under development and may change or be removed. See the [Alpha notice](Home) before testing.
+> **Beta — 1.5.2-beta1**
+> This behavior is under development and may change or be removed. See the [Beta notice](Home) before testing.
 
-Enable [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu-alpha) to retain your session when disconnecting. The current track continues from its existing position, and a manually paused track stays paused.
+Enable [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu-beta) to retain your session when disconnecting. The current track continues from its existing position, and a manually paused track stays paused.
 
 If the track finishes while you are in a game menu:
 
 - a playlist with more tracks remaining, or with Loop enabled, waits until you enter a world or join a server before playing the next track;
-- in snapshot2, vanilla music waits while the mod session remains active, including manual pause and waiting between tracks; the MUSIC volume slider stays at your chosen value;
+- in beta1, vanilla music waits while the mod session remains active, including manual pause and waiting between tracks; the MUSIC volume slider stays at your chosen value;
 - the final track of a non-looping playlist ends the session, allowing normal vanilla music scheduling to continue. A completed non-looping single track also ends its session.
 
 Playback shortcuts are available during normal gameplay. Enter a world again to use them.

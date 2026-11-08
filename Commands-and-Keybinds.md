@@ -19,10 +19,10 @@ Change these under **Options → Controls → Key Binds → New Custom Music Cli
 
 The Up and Down Arrow volume shortcuts change the applied volume only while no Minecraft screen is open. They continue to use 5-percentage-point steps even though Mod Configurations supports every whole percentage from 0% to 100%.
 
-## Track source commands (Alpha)
+## Track source commands (Beta)
 
 > [!NOTE]
-> These commands require **1.5.2-snapshot2**. Read the [Alpha notice](Home) before testing.
+> These commands are available in **1.5.2-beta1**. Read the [Beta notice](Home) before testing.
 
 ```text
 /tracksource
@@ -53,13 +53,13 @@ Supported forms include:
 /cplaysound "namespace:sound" true 1.25
 ```
 
-- Use the complete sound event ID in stable 1.5.1 or Sound Events mode. In snapshot2's Ogg Files mode, use the full file ID, including `sounds/` and `.ogg`. A custom display name may replace the path when it resolves to exactly one track in that namespace.
+- Use the complete sound event ID in stable 1.5.1 or Sound Events mode. In beta1's Ogg Files mode, use the full file ID, including `sounds/` and `.ogg`. A custom display name may replace the path when it resolves to exactly one track in that namespace.
 - Quoting the complete token is recommended and is required when it contains spaces or other characters that Brigadier cannot read as one unquoted argument.
 - `loop` accepts `true` or `false` and defaults to `false`.
 - `pitch` is a finite, non-negative number and defaults to `1.0`.
 - If a display name is ambiguous, use the original full resource ID.
 
-Command suggestions search full IDs, local paths, and custom display names. In snapshot2, a displayed default name can also identify a track when the match is unique within the namespace.
+Command suggestions search full IDs, local paths, and custom display names. In beta1, a displayed default name can also identify a track when the match is unique within the namespace.
 
 For example, a pack file at `assets/chinesesong/sounds/album/song.ogg` can be selected in Ogg Files mode with:
 
@@ -84,7 +84,7 @@ Switch back with `/tracksource sound_events` before using a sound-event ID.
 /cplaylist create <playlistName>
 ```
 
-Creates a new empty playlist. The trimmed name must be non-empty and no longer than 50 characters. An exact duplicate name is rejected; in snapshot2, the duplicate check applies only to the current source.
+Creates a new empty playlist. The trimmed name must be non-empty and no longer than 50 characters. An exact duplicate name is rejected; in beta1, the duplicate check applies only to the current source.
 
 ### Delete
 
@@ -92,7 +92,7 @@ Creates a new empty playlist. The trimmed name must be non-empty and no longer t
 /cplaylist delete <playlistName>
 ```
 
-Permanently deletes the named playlist. In snapshot2, only the current source's list is deleted; a same-named list in the other source is retained.
+Permanently deletes the named playlist. In beta1, only the current source's list is deleted; a same-named list in the other source is retained.
 
 ### Modify
 
@@ -100,7 +100,7 @@ Permanently deletes the named playlist. In snapshot2, only the current source's 
 /cplaylist modify <playlistName>
 ```
 
-Opens the graphical editor for the named playlist. In snapshot2, the editor keeps the source selected when this command runs, including when saving or renaming later.
+Opens the graphical editor for the named playlist. In beta1, the editor keeps the source selected when this command runs, including when saving or renaming later.
 
 ### Play
 
