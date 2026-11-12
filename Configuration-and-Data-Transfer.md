@@ -2,25 +2,22 @@
 
 Open the mod menu with **Z**, choose **Mod Configs**, and adjust the settings for the installed version. Settings changed on this screen remain drafts until you choose **Apply**, and **Done** becomes available only when there are no pending changes.
 
-> [!NOTE]
-> Stable guidance applies to **1.5.1**. Settings and transfer behavior marked Beta cover **1.5.2-beta1**; read the [Beta notice](Home) before upgrading.
-
 ## Settings
 
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Check for Updates | On | Checks Modrinth for a compatible newer release and marks the Modrinth button when one is found |
-| Now Playing Toast | On | Shows a temporary song-start toast; beta1 also offers ON++ for a persistent pause-menu title |
+| Now Playing Toast | On | Shows a temporary song-start toast; also offers ON++ for a persistent pause-menu title |
 | Playback Feedback | Chat | Chooses Chat, Overlay, or Off for textual playback feedback |
 | Playback Volume | 100% | Controls the volume of playback managed by this mod |
-| Keep Playing in Game Menu **(Beta: 1.5.2-beta1)** | Off | Preserves the current music session when disconnecting from a world or server |
-| Track Source **(Beta: 1.5.2-beta1)** | Ogg Files on a new installation; Sound Events for existing data | Chooses which tracks and playlists newly opened screens and later commands use |
+| Keep Playing in Game Menu | Off | Preserves the current music session when disconnecting from a world or server |
+| Track Source | Ogg Files on a new installation; Sound Events for existing data | Chooses which tracks and playlists newly opened screens and later commands use |
 
 Update checking does not install updates automatically. The Modrinth button remains the place to review and download a release.
 
-## Now Playing Toast (Beta)
+## Now Playing Toast
 
-In **1.5.2-beta1**, open **Mod Configs**, cycle **Now Playing Toast** to the desired mode, and choose **Apply**:
+Open **Mod Configs**, cycle **Now Playing Toast** to the desired mode, and choose **Apply**:
 
 | Mode | What you see |
 | --- | --- |
@@ -32,9 +29,9 @@ The pause-menu title appears immediately when you open the pause menu and stays 
 
 Opening Minecraft's pause menu lets the current mod track continue. Pausing playback with **Y** or `/pause` hides the music hints instead. Resuming restores the pause-menu title in ON++ mode without starting another song-start toast. A playlist waiting to start its next track has no current title to display.
 
-**Playback Feedback** controls chat and overlay text separately. Turning the toast OFF does not turn that feedback off. Stable 1.5.1 provides an On/Off toast toggle; its saved choice is retained as ON or OFF when upgrading, and older configuration exports use the same conversion.
+**Playback Feedback** controls chat and overlay text separately. Turning the toast OFF does not turn that feedback off. The saved choice from an older On/Off toast toggle is retained as ON or OFF when upgrading, and older configuration exports use the same conversion.
 
-## Track Source (Beta)
+## Track Source
 
 Choose **Sound Events** or **Ogg Files** and press **Apply** before opening SingleTrack Mode or Playlist Mode.
 
@@ -47,13 +44,9 @@ The upper-left indicator shows the source captured by each browser. Changing the
 
 Playlists and custom names are separate for each source. A list or name may appear to be missing if you are browsing the other source. Switch back to view it; the preference does not convert or delete it.
 
-For an immediate command-based change, use [Track source commands](Commands-and-Keybinds#track-source-commands-beta).
+For an immediate command-based change, use [Track source commands](Commands-and-Keybinds#track-source-commands).
 
-## Keep Playing in Game Menu (Beta)
-
-> [!WARNING]
-> **Beta — 1.5.2-beta1**
-> This setting is under development and may change or be removed. See the [Beta notice](Home) before testing.
+## Keep Playing in Game Menu
 
 To keep music playing while switching worlds or servers:
 
@@ -63,7 +56,7 @@ To keep music playing while switching worlds or servers:
 
 ON preserves the current session, including its playback position, manual-pause state, and playlist progress. OFF ends the session when you disconnect. Existing configurations receive OFF for this setting.
 
-Automatic playlist advancement waits while you are in the game menus and resumes after you enter a world or join a server. See [Playlist Mode](Playlist-Mode#playback-between-worlds-and-servers-beta) for what happens when the current track finishes.
+Automatic playlist advancement waits while you are in the game menus and resumes after you enter a world or join a server. See [Playlist Mode](Playlist-Mode#playback-between-worlds-and-servers) for what happens when the current track finishes.
 
 ## Unapplied changes
 
@@ -87,9 +80,9 @@ The **Playback Volume** setting accepts whole percentages from 0% to 100%:
 
 Changing the setting on the configuration screen edits the draft. Choose **Apply** to save it and update active playback. Shortcut changes update and save the applied configuration directly.
 
-### Minecraft volume controls (Beta)
+### Minecraft volume controls
 
-In beta1, mod playback uses Minecraft's **Master Volume** together with the mod's **Playback Volume**. The MUSIC slider controls vanilla music rather than this mod's tracks, and keeps the value you set.
+Mod playback uses Minecraft's **Master Volume** together with the mod's **Playback Volume**. The MUSIC slider controls vanilla music rather than this mod's tracks, and keeps the value you set.
 
 Vanilla music waits while a mod session is active, including manual pause or a retained playlist waiting for world entry. Stopping or completing the mod session lets normal vanilla music scheduling continue.
 
@@ -111,14 +104,14 @@ When a warning is shown, importing compatible settings leaves every skipped sett
 
 Playlist import and export controls are on the Playlist Mode screen.
 
-- Export includes playlist names, order, tracks, and modification metadata. Beta1 exports both source groups regardless of the visible mode.
+- Export includes playlist names, order, tracks, and modification metadata. Exports both source groups regardless of the visible mode.
 - Import validates the entire transfer document before changing local data.
 - Recoverable problems are grouped on a warning screen before import.
-- Name collisions can be resolved by automatically renaming imported playlists. In beta1, names are compared only within the same source, using exact letter case; `Chill` and `chill` remain different names.
+- Name collisions can be resolved by automatically renaming imported playlists. Names are compared only within the same source, using exact letter case; `Chill` and `chill` remain different names.
 - Malformed track entries can be skipped while compatible tracks and playlists continue to import.
 - An unrecoverable file error or a file with no importable playlist stops without replacing local data.
 
-In beta1, warning details appear under **Ogg Files** and **Sound Events** headings. A source with no warnings has no empty heading. Both groups' compatible lists are included when you confirm; the other source's lists become visible after switching sources and reopening Playlist Mode.
+Warning details appear under **Ogg Files** and **Sound Events** headings. A source with no warnings has no empty heading. Both groups' compatible lists are included when you confirm; the other source's lists become visible after switching sources and reopening Playlist Mode.
 
 The success toast reports the number of playlists imported. Importing a transfer file adds compatible content; it is not a command to erase every existing local playlist.
 
@@ -126,14 +119,14 @@ The success toast reports the number of playlists imported. Importing a transfer
 
 Track-name import and export controls are on the [Single Track Mode](SingleTrack-Mode#import-and-export-track-names) screen.
 
-- Export writes custom names associated with full resource IDs. Beta1 exports both source groups, regardless of the current SingleTrack Mode source.
+- Export writes custom names associated with full resource IDs. Exports both source groups, regardless of the current SingleTrack Mode source.
 - Import validates the transfer file before changing local names.
 - An unreadable, empty, malformed, or wrong-mod file stops without changing local data.
 - Invalid or duplicate IDs, invalid names, same-namespace name conflicts, and replacements of local custom names are shown before compatible mappings are imported.
 - A mapping is not rejected merely because its resource is absent from the currently enabled packs.
 - If imported mappings cannot be saved, existing stored and in-memory names remain unchanged.
 
-In beta1, matching names in different sources do not conflict or overwrite each other. Warning details are grouped by source. Compatible names from both groups are imported together after confirmation; unknown imported source groups are skipped and listed in the preview.
+Matching names in different sources do not conflict or overwrite each other. Warning details are grouped by source. Compatible names from both groups are imported together after confirmation; unknown imported source groups are skipped and listed in the preview.
 
 A successful import reports the number of names actually changed.
 
@@ -159,8 +152,8 @@ The data files are:
 | File | Purpose |
 | --- | --- |
 | `config.json` | Mod settings, including playback volume |
-| `playlists.json` | Saved playlists, track order, and modification time; grouped by source in beta1 |
-| `track_names.json` | Local custom names keyed by full resource ID; grouped by source in beta1 |
+| `playlists.json` | Saved playlists, track order, and modification time; grouped by source |
+| `track_names.json` | Local custom names keyed by full resource ID; grouped by source |
 | `playback_volume.json.migrated` | Optional retired copy of the legacy volume file after a successful migration |
 
 The older `playback_volume.json` file is no longer the normal storage location. It may remain temporarily when migration cannot be completed safely.
@@ -184,11 +177,11 @@ Migration is silent and best-effort. If rewriting or renaming fails, successfull
 
 The loader also fills missing known fields in an otherwise valid `config.json` with their current defaults. Valid existing fields and unknown future fields are preserved.
 
-### 1.5.2 playlists and custom names (Beta)
+### 1.5.2 playlists and custom names
 
 Before upgrading, close Minecraft and copy the entire mod configuration folder somewhere safe.
 
-The 1.5.2 beta reads older playlist and custom-name data and migrates it automatically. Old unversioned lists and names stay in Sound Events; version 2 playlists keep their recorded source. The migration preserves a copy of the original file:
+Version 1.5.2 reads older playlist and custom-name data and migrates it automatically. Old unversioned lists and names stay in Sound Events; version 2 playlists keep their recorded source. The migration preserves a copy of the original file:
 
 | Original data | Migration archive |
 | --- | --- |
@@ -196,6 +189,6 @@ The 1.5.2 beta reads older playlist and custom-name data and migrates it automat
 | Version 2 playlists | `playlists.json.v2.migrated` |
 | Legacy custom names | `track_names.json.migrated` |
 
-The 1.5.2 beta saves and exports playlists in format version 3 and custom names in format version 2. It can import older compatible exports, placing legacy event-only data in Sound Events. Older mod versions may reject the newer exports or live files; keep the backup made before upgrading if you plan to return to an older version.
+Version 1.5.2 saves and exports playlists in format version 3 and custom names in format version 2. It can import older compatible exports, placing legacy event-only data in Sound Events. Older mod versions may reject the newer exports or live files; keep the backup made before upgrading if you plan to return to an older version.
 
 If a migration or save reports an error, retain the original data and archives and follow [I cannot save or import my data](Troubleshooting#i-cannot-save-or-import-my-data). Do not delete a migration archive to force a retry.

@@ -1,9 +1,6 @@
 # Resource Pack Guide
 
-Stable **1.5.1** uses Minecraft's registered **sound events**, so selectable audio needs an entry in `sounds.json`.
-
-> [!NOTE]
-> **Beta — 1.5.2-beta1** also provides **Ogg Files** mode. It lists files directly from enabled resources, without requiring a sound-event entry. Read the [Beta notice](Home) before testing and choose the appropriate [Track Source](Configuration-and-Data-Transfer#track-source-beta).
+Choose **Sound Events** to browse Minecraft's registered sound events, or **Ogg Files** to select files directly from enabled resources without requiring a sound-event entry. Choose the appropriate [Track Source](Configuration-and-Data-Transfer#track-source).
 
 ## Sound event IDs
 
@@ -61,9 +58,9 @@ assets/chinesesong/sounds/sparkling_red_star.ogg
 
 `stream: true` is appropriate for long music tracks because Minecraft streams the audio instead of treating it like a short sound effect. Use the `pack_format` required by the exact Minecraft version targeted by the pack.
 
-## Direct OGG files (Beta)
+## Direct OGG files
 
-In beta1, **Ogg Files** mode can use the example pack's audio directly:
+**Ogg Files** mode can use the example pack's audio directly:
 
 ```text
 assets/chinesesong/sounds/sparkling_red_star.ogg
@@ -79,14 +76,14 @@ Keep the leading `sounds/` and trailing `.ogg` when using a direct file ID in co
 
 Use Ogg Vorbis audio and valid lowercase resource paths. Nested directories under `sounds/` are supported. Reload client resources after changing a pack, then choose **Ogg Files** and the matching namespace.
 
-If enabled packs provide the same full file ID, the pack with priority supplies the file. Different IDs remain separate entries even when their filenames match. See [OGG display names](SingleTrack-Mode#names-in-ogg-files-mode-beta) for how the browser distinguishes them.
+If enabled packs provide the same full file ID, the pack with priority supplies the file. Different IDs remain separate entries even when their filenames match. See [OGG display names](SingleTrack-Mode#names-in-ogg-files-mode) for how the browser distinguishes them.
 
 ## Naming recommendations
 
 - Use a namespace unique to the pack rather than putting custom events in `minecraft`.
 - Keep resource identifiers lowercase and use characters accepted by Minecraft resource locations.
 - Keep the event ID stable between pack versions. Playlists and custom names are keyed by the full ID.
-- Give each song its own event for deterministic selection in Sound Events mode. An event containing several alternatives lets Minecraft choose among them. Beta1 users can instead select the individual file in Ogg Files mode.
+- Give each song its own event for deterministic selection in Sound Events mode. An event containing several alternatives lets Minecraft choose among them. You can instead select the individual file in Ogg Files mode.
 - Test the pack in Minecraft before distributing it with playlists or custom-name exports.
 
 A sound event's default display name is the part after the last `/`. For example:
@@ -103,7 +100,7 @@ After enabling, disabling, or modifying a resource pack, reload client resources
 
 Saved playlist entries are not deleted just because their resource pack is unavailable. Missing or unplayable entries are highlighted in playlist previews and skipped where possible. Enabling the matching pack again restores their ability to play if the same IDs still exist.
 
-Custom track-name mappings remain keyed to their original IDs and, in beta1, their source. Use the transfer workflow in [Single Track Mode](SingleTrack-Mode#import-and-export-track-names) to move names between installations. Playlist and name exports transfer references and labels; they do not include the audio files.
+Custom track-name mappings remain keyed to their original IDs and their source. Use the transfer workflow in [Single Track Mode](SingleTrack-Mode#import-and-export-track-names) to move names between installations. Playlist and name exports transfer references and labels; they do not include the audio files.
 
 If the current playlist and playback settings cannot find a playable candidate, the playback screen disables **Start Playing** while keeping the saved unavailable entries intact. See [Playlist Mode](Playlist-Mode#when-start-playing-is-unavailable) for the loop and starting-position rules.
 
