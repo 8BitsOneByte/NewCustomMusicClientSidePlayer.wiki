@@ -17,7 +17,7 @@ Arguments in angle brackets are required. Arguments in square brackets are optio
    └─ [loop]
       └─ [pitch]
 
-/cplaylist  (alias: /playtracks)
+/playtracks  (alias: /cplaylist)
 ├─ create <playlistName>
 ├─ delete <playlistName>
 ├─ modify <playlistName>
