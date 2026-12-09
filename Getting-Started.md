@@ -1,25 +1,25 @@
 # Getting Started
 
-This guide covers **1.5.2** for **Minecraft 26.3**. The mod runs entirely on the client; a server does not need to install it.
+This guide covers **1.6.1** for **Minecraft 26.4**. The mod runs entirely on the client; a server does not need to install it.
 
 ## Requirements
 
-- Minecraft 26.3
+- Minecraft 26.4
 - Java 25 or newer
-- Fabric Loader 0.19.5 or newer
-- Fabric API for Minecraft 26.3
-- New Custom Music Client Side Player 1.5.2
+- Fabric Loader 0.20.1 or newer
+- Fabric API for Minecraft 26.4
+- New Custom Music Client Side Player 1.6.1
 - A resource pack with registered sound events, or OGG files for **Ogg Files** mode
 
 Use matching versions from the [Modrinth versions page](https://modrinth.com/mod/new-custom-music-client-side-player/versions). A file for a different Minecraft version may not load.
 
 ## Installation
 
-1. Install the Fabric Loader profile for Minecraft 26.3.
+1. Install the Fabric Loader profile for Minecraft 26.4.
 2. Place Fabric API and this mod in the profile's `mods` folder.
 3. Start Minecraft with that Fabric profile.
 4. Open **Options → Resource Packs** and enable the music resource pack you want to use.
-5. Enter a world to start a music session.
+5. In stable 1.6.1, enter a world to start a music session. In **1.6.2-snapshot1 (Alpha)**, you can also press **Z** on the title screen.
 
 If your pack does not appear in the player, see [Resource Pack Guide](Resource-Pack-Guide) and [Troubleshooting](Troubleshooting).
 

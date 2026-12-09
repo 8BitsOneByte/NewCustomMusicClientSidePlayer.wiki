@@ -142,10 +142,16 @@ For command syntax, see [Commands and Keybinds](Commands-and-Keybinds#playlist-c
 
 Enable [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu) to retain your session when disconnecting. The current track continues from its existing position, and a manually paused track stays paused.
 
-If the track finishes while you are in a game menu:
+In stable 1.6.1, if the track finishes while you are in a game menu:
 
 - a playlist with more tracks remaining, or with Loop enabled, waits until you enter a world or join a server before playing the next track;
 - vanilla music waits while the mod session remains active, including manual pause and waiting between tracks; the MUSIC volume slider stays at your chosen value;
 - the final track of a non-looping playlist ends the session, allowing normal vanilla music scheduling to continue. A completed non-looping single track also ends its session.
 
 Playback shortcuts are available during normal gameplay. Enter a world again to use them.
+
+### Menu playback in 1.6.2-snapshot1
+
+Press **Z** on the title screen and choose **Playlist Mode** to start a list. The list follows its start position, loop and shuffle settings there. With **Keep Playing in Game Menu** enabled, leaving a world keeps the current track and queue, and the next track starts in the menu. With it disabled, leaving the world ends the session, even if you originally started it at the title screen.
+
+Use [menu hotkeys](Commands-and-Keybinds#menu-controls-in-162-snapshot1) to control a playing list from the title screen, pause menu or another screen. Outside a world, playback controls use notifications. Inside a world they use the usual chat or overlay feedback.

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with the symptom you notice below. This guide covers **1.5.2**.
+Start with the symptom you notice below. This guide covers stable **1.6.1** for **Minecraft 26.4**.
 
 ## No tracks appear
 

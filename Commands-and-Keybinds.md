@@ -53,7 +53,22 @@ Arguments in angle brackets are required. Arguments in square brackets are optio
 
 Change these under **Options → Controls → Key Binds → New Custom Music Client Side Player**.
 
-The Up and Down Arrow volume shortcuts change the applied volume only while no Minecraft screen is open. They continue to use 5-percentage-point steps even though Mod Configurations supports every whole percentage from 0% to 100%.
+In stable 1.6.1, the Up and Down Arrow volume shortcuts change the applied volume only while no Minecraft screen is open. They continue to use 5-percentage-point steps even though Mod Configurations supports every whole percentage from 0% to 100%.
+
+## Menu controls in 1.6.2-snapshot1
+
+Press **Z** on the title screen to open the player. Press **Left Shift + Z** on any open screen to toggle **Use Mod Hotkeys in Menu**. The notification shows a structure void when enabled and a barrier when disabled. The disabled notification shows your current binding for turning it back on.
+
+| Default key | With menu hotkeys enabled |
+| --- | --- |
+| ↑ / ↓ | Raise or lower playback volume by five percentage points |
+| ← / → | Play the previous or next playlist track |
+| **Y** | Pause or resume the current session |
+| **Left Shift + Y** | **Kill Session** ends playback and clears the queue, including while paused |
+
+**Tab** still moves focus. With menu hotkeys disabled, the arrow keys navigate as usual. During gameplay with no screen open, the playback shortcuts work with either setting. You can reassign the primary key for each Shift shortcut in Controls.
+
+**Kill Session**, `/stopsong` and `/cstopsound` report **Session killed!** in both chat and the overlay in a world. Outside a world, the shortcut shows a command block minecart notification. When a track or a non-looping playlist finishes naturally, the message is **Session stopped.**
 
 ## Track source commands
 

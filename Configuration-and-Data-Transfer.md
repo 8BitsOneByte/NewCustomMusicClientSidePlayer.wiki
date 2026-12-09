@@ -56,7 +56,13 @@ To keep music playing while switching worlds or servers:
 
 ON preserves the current session, including its playback position, manual-pause state, and playlist progress. OFF ends the session when you disconnect. Existing configurations receive OFF for this setting.
 
-Automatic playlist advancement waits while you are in the game menus and resumes after you enter a world or join a server. See [Playlist Mode](Playlist-Mode#playback-between-worlds-and-servers) for what happens when the current track finishes.
+In stable 1.6.1, automatic playlist advancement waits while you are in the game menus and resumes after you enter a world or join a server. See [Playlist Mode](Playlist-Mode#playback-between-worlds-and-servers) for what happens when the current track finishes.
+
+### Menu playback and hotkeys in 1.6.2-snapshot1
+
+Press **Z** on the title screen to start playback. **Keep Playing in Game Menu** determines whether the session survives leaving a world. A retained playlist advances to its next track while you are still in the menu.
+
+**Use Mod Hotkeys in Menu** defaults to OFF. Change it in **Mod Configs** and choose **Apply**, or press **Left Shift + Z** on an open screen to change it immediately. If you discard later edits, the configuration returns to the latest applied values, including changes made by shortcut. See [menu controls](Commands-and-Keybinds#menu-controls-in-162-snapshot1).
 
 ## Unapplied changes
 

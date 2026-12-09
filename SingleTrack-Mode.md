@@ -1,6 +1,6 @@
 # Single Track Mode
 
-Open the mod menu with **Z**, then choose **SingleTrack Mode**. Browse registered sound events or select individual OGG files.
+Open the mod menu with **Z**, then choose **SingleTrack Mode**. In **1.6.2-snapshot1 (Alpha)**, you can also do this at the title screen. Browse registered sound events or select individual OGG files.
 
 <img width="854" height="480" alt="Single Track Mode sound-event browser" src="https://github.com/user-attachments/assets/efb94247-416d-4cc7-a8df-367993d86ccf" />
 
