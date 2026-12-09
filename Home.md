@@ -4,6 +4,8 @@ New Custom Music Client Side Player is a client-side Fabric mod for playing, org
 
 > [!NOTE]
 > The stable guides cover **1.6.1** for **Minecraft 26.4**. For Minecraft 26.3, use **1.5.2**.
+>
+> For **Minecraft 26.1.2**, download [1.3.5-beta1 on Modrinth](https://modrinth.com/mod/new-custom-music-client-side-player/version/B0JVHWSN).
 
 > [!WARNING]
 > **Alpha preview — 1.6.2-snapshot1**
