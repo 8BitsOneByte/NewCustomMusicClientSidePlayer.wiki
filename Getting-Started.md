@@ -31,9 +31,7 @@ Open **Options → Controls → Key Binds** and find the **New Custom Music Clie
 
 Press **Z** on the title screen or during gameplay. To control playback with a screen open, press **Left Shift + Z** once to enable [menu controls](Commands-and-Keybinds#menu-controls). Try **Y** to pause and resume, or **Left Shift + Y** to stop.
 
-<img width="854" height="480" alt="The mod key bindings in Minecraft's Controls menu" src="https://github.com/user-attachments/assets/b6aae9e6-74b4-48da-9582-8febefd695b8" />
-
-*Screenshot from an earlier version. Labels and layout may differ slightly in newer releases.*
+![All eight default mod shortcuts in Minecraft's Key Binds menu](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/02-key-bindings.png)
 
 ## The mod menu
 
@@ -45,13 +43,11 @@ Press **Z** to open the main menu. The current menu provides:
 - **Mod Configs** — playback volume, update checks, and playback-feedback settings;
 - **Tips & Tricks** — short in-game usage reminders.
 
+![The 1.6.2 main menu with SingleTrack Mode, Playlist Mode, Mod Configs and Tips & Tricks](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/01-main-menu.png)
+
 If update checking is enabled and a newer compatible version is available, the Modrinth button displays an update indicator and version information.
 
 When upgrading from an earlier version, existing playback-volume settings are migrated automatically. See [Configuration and Data Transfer](Configuration-and-Data-Transfer#upgrading-from-earlier-versions) for details.
-
-<img width="854" height="480" alt="New Custom Music Client Side Player main menu" src="https://github.com/user-attachments/assets/cde687bf-e5f5-4a90-ae2a-1296aa3e78fc" />
-
-*Screenshot from an earlier version. The current main menu contains additional links, configuration controls, and update information.*
 
 ## Choose a playback mode
 

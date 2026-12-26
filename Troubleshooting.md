@@ -101,6 +101,8 @@ If **Problem Reading Playlists** appears, check which source group it names. Lef
 - If the message gives a **backup path**, the affected group has been rebuilt empty. The backup in `recovery/` contains the entire original playlist file. Keep it if you want to recover entries.
 - If the message gives the **original file path**, recovery could not finish. Your original file is still in place. The affected group shows **(Failed to load)**. You can browse and play intact lists, but changes and imports are blocked for both sources.
 
+![The playlist recovery message lists both affected groups and the original file's backup path](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/14-recovery-file-location.png)
+
 Check free disk space and write permissions, then reopen **Playlist Mode** to retry. Before repairing or replacing files yourself, close Minecraft and copy the entire [mod data folder](Configuration-and-Data-Transfer#local-data-files) somewhere safe.
 
 ## A playlist has dark rows or Start Playing is disabled

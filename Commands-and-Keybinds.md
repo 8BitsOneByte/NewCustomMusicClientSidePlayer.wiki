@@ -109,6 +109,8 @@ Supported forms include:
 
 Command suggestions search full IDs, local paths, and custom display names. A displayed default name can also identify a track when the match is unique within the namespace.
 
+![Typing /playtrack Du suggests the custom name undertale:Dummy!](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/17-track-name-suggestions.png)
+
 For example, a pack file at `assets/chinesesong/sounds/album/song.ogg` can be selected in Ogg Files mode with:
 
 ```text
@@ -117,10 +119,6 @@ For example, a pack file at `assets/chinesesong/sounds/album/song.ogg` can be se
 ```
 
 Switch back with `/tracksource sound_events` before using a sound-event ID.
-
-<img width="854" height="480" alt="Single-track command example" src="https://github.com/user-attachments/assets/85c8e0fd-672e-40b5-bc62-58e0e9f61aea" />
-
-*Screenshot from an earlier version; current commands also support pitch and custom display-name suggestions.*
 
 ## Playlist commands
 
@@ -177,9 +175,7 @@ Examples:
 /cplaylist play "My Playlist" true 3 true
 ```
 
-<img width="854" height="480" alt="Playlist command example" src="https://github.com/user-attachments/assets/b6521b85-4ca4-43c1-bcd9-cce258cc7a51" />
-
-*Screenshot from an earlier version; current playlist commands also support shuffle and additional argument forms.*
+![Shuffle suggestions after the playlist name, loop setting and starting track](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/18-playlist-command-arguments.png)
 
 ## Skip commands
 
@@ -199,7 +195,7 @@ The default offset is `1`.
 
 The target must be playable and an active playlist session must exist.
 
-<img width="854" height="480" alt="Playlist skip command example" src="https://github.com/user-attachments/assets/25675815-1a9d-43b8-bd0a-cf1e76b8cf62" />
+![Entering /skip 2 while the first track of Battle Themes is playing](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/19-skip-tracks.png)
 
 ### Random playable track
 

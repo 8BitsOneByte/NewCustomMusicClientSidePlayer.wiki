@@ -2,10 +2,6 @@
 
 Press **Z** on the title screen or during gameplay and choose **SingleTrack Mode**. Browse registered sound events or select individual OGG files. To pause, resume or stop while a screen is open, enable [menu controls](Commands-and-Keybinds#menu-controls).
 
-<img width="854" height="480" alt="Single Track Mode sound-event browser" src="https://github.com/user-attachments/assets/efb94247-416d-4cc7-a8df-367993d86ccf" />
-
-*Screenshot from an earlier version. The namespace selector and bottom-button layout have changed in newer releases.*
-
 ## Choose a track source
 
 Set **Mod Configs → Track Source** to **Sound Events** or **Ogg Files**, then choose **Apply** and open SingleTrack Mode. You can also use `/tracksource sound_events` or `/tracksource ogg_files`.
@@ -14,6 +10,8 @@ Set **Mod Configs → Track Source** to **Sound Events** or **Ogg Files**, then 
 - **Ogg Files** lists the effective `sounds/**/*.ogg` files in the enabled resources. Selecting a row plays that specific file, without needing a sound-event registration.
 
 Check the two-line **Track Source** indicator at the upper left: Sound Events is green and Ogg Files is gold. The browser keeps this source until you leave it. Changing the preference affects newly opened browsers and later command playback; it does not change a running session.
+
+![The Ogg Files namespace drop-down scrolled to undertale](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/05-namespace-selector.png)
 
 ## Browse tracks
 
@@ -27,11 +25,11 @@ The bottom actions use a two-by-two layout. From upper left to lower right, they
 
 Matching text in the visible name is green. Search ignores letter case and treats punctuation as ordinary text. All occurrences are highlighted, including overlapping matches. A renamed track can match its original path even when that path is hidden; its custom name stays unchanged if the visible name has no match.
 
+![Searching for um highlights the matches in Another Medium and Dummy!](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/04-search-and-custom-names.png)
+
 The default pitch is `1.0`. Pitch must be a finite, non-negative number. The playback-status text displays pitch within Minecraft's conventional `0.5`–`2.0` range even if a more extreme non-negative value was entered.
 
-<img width="854" height="480" alt="Single-track loop and playback confirmation screen" src="https://github.com/user-attachments/assets/baf89161-c139-48be-b139-21227b990273" />
-
-*Screenshot from an earlier version. Newer releases also provide a pitch field.*
+![Single-track playback with pitch set to 1.05 and looping enabled](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/07-pitch-and-loop.png)
 
 ### Long names
 
@@ -51,8 +49,6 @@ For example, `chinesesong:sparkling_red_star` has the namespace `chinesesong` an
 
 The browser uses the vanilla icon for entries in the `minecraft` namespace and the custom-resource icon for other namespaces.
 
-<img width="854" height="480" alt="Vanilla Minecraft sound-event icon in Single Track Mode" src="https://github.com/user-attachments/assets/33006af7-2b6e-4ae3-9e6c-98ac2ac1436e" />
-
 > [!IMPORTANT]
 > A sound event ID is not necessarily the name of an audio file. For example, vanilla music such as Sweden can be selected through a Minecraft sound event such as `minecraft:music.game`; there is no guarantee that a raw file is exposed as `minecraft:sweden`.
 
@@ -65,6 +61,8 @@ Track renaming is local to this mod. It changes the displayed name used by the b
 1. Select a track.
 2. Choose **Rename Track**.
 3. Enter the new display name and confirm.
+
+![Entering Dummy! as the new track name](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/06-rename-a-track.png)
 
 Rules:
 

@@ -2,6 +2,8 @@
 
 Open the mod menu with **Z**, choose **Mod Configs**, and adjust the settings for the installed version. Settings changed on this screen remain drafts until you choose **Apply**, and **Done** becomes available only when there are no pending changes.
 
+![Mod Configurations with both menu options enabled and Ogg Files selected](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/03-mod-configurations.png)
+
 ## Settings
 
 | Setting | Default | Effect |
@@ -70,6 +72,8 @@ When the configuration draft differs from the applied settings, **Back** or Esc 
 - Esc cannot discard during the first three seconds on the warning screen;
 - after the countdown finishes, pressing Esc discards the draft directly instead of returning to the editor.
 
+![The three-second Esc countdown and the volume, hotkey and track source changes at risk](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/16-unapplied-changes.png)
+
 Leaving a clean configuration screen does not show this warning. After a successful Apply, later edits are compared with that latest applied state. Discarding them keeps the settings you last applied; imported settings and Reset to Defaults also remain drafts until applied.
 
 ### When a shortcut changes the warning
@@ -120,6 +124,8 @@ Playlist import and export controls are on the Playlist Mode screen.
 - An unrecoverable file error or a file with no importable playlist stops without replacing local data.
 
 Warning details appear under **Ogg Files** and **Sound Events** headings. A source with no warnings has no empty heading. Both groups' compatible lists are included when you confirm; the other source's lists become visible after switching sources and reopening Playlist Mode.
+
+![The import warning shows the new names for two playlists that already exist](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/15-import-warnings.png)
 
 The success toast reports the number of playlists imported. Importing a transfer file adds compatible content; it is not a command to erase every existing local playlist.
 

@@ -8,10 +8,6 @@ Set **Mod Configs → Track Source**, choose **Apply**, and open Playlist Mode. 
 
 New playlists use the screen's source. Viewing, editing, renaming, and starting playback keep that same source. Each playlist contains tracks from one source; changing the preference does not convert saved playlists or change a running queue. To manage the other source, change the setting and reopen Playlist Mode.
 
-<img width="854" height="480" alt="Playlist Mode playlist-management screen" src="https://github.com/user-attachments/assets/1ce2122d-ad3d-4c7e-bbb9-4bb33fdc60c9" />
-
-*Screenshot from an earlier version. Newer releases include playlist transfer controls and additional row actions.*
-
 ## Manage playlists
 
 The playlist screen lets you:
@@ -24,6 +20,8 @@ The playlist screen lets you:
 - inspect the tracks without opening the editor;
 - move playlists up or down in the saved order;
 - import or export playlists.
+
+![The view and reorder arrows on the Snowdin Nights playlist](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/08-playlist-manager.png)
 
 ## Playlist names
 
@@ -48,6 +46,8 @@ Long playlist names are clipped at the row boundary without an ellipsis. Hover o
 | Orange star and italic name | The playlist contains data the player could not use directly. You can edit the list and play its valid tracks. A problem with the name or date alone can also cause this marker. |
 | Red star and italic name | The playlist specifies a different track source from the group it belongs to. Playback and track editing are disabled. Use the view arrow to inspect tracks using the group's source. **Rename** changes only the name. |
 
+![An orange star marks Snowdin Nights and a red star marks a track source conflict](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/13-playlist-warnings.png)
+
 A red star takes priority if both conditions apply. You can still move or delete a conflicting list. If you want to start over, back up your playlists first. Confirming **Re-create** clears the list and uses the source of the group that contains it.
 
 A missing resource pack can make a track unavailable even in an unmarked list. Try enabling the pack again before removing the track. For a **Failed to load** message, see [playlist recovery](Troubleshooting#my-playlists-are-read-only).
@@ -65,11 +65,7 @@ The editor shows available tracks on the left and the saved playlist order on th
 
 Use the arrow regions on each track icon to add, remove, or reorder it. Hovering a name lets you inspect it without using an icon control. Both columns clip long track names at their row boundaries. Hover over a clipped name to read it in full. Custom names remain yellow; search matches remain green in the available-track column and its full-name tooltip. The saved playlist column keeps its ordinary name colors.
 
-<img width="854" height="480" alt="Editing a playlist with sounds from a selected namespace" src="https://github.com/user-attachments/assets/785ee202-a789-4b15-a2d6-21f67c38dbdd" />
-
-*Screenshot from an earlier version. The old Next Namespace button has been replaced by a namespace drop-down.*
-
-<img width="854" height="480" alt="Changing track order in the playlist editor" src="https://github.com/user-attachments/assets/271a288e-797b-46cd-99b5-b2552ee1fc5b" />
+![Searching for battle on the left and reordering Waterfall in Snowdin Nights on the right](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/09-arrange-tracks.png)
 
 Choose **Done** to save the order. Confirming a rename also saves pending track edits. Press **Esc** in the editor to leave without saving. While a write is in progress, wait for it to finish before editing or leaving. If it fails, your edits stay on screen so you can retry.
 
@@ -87,6 +83,8 @@ Hover a playlist's icon and click its view arrow to open **View Playlist Tracks*
 
 This view and the playback preview use the playlist's source-specific names. Custom names are yellow, and the row description identifies a sound event or a music file. Long names are clipped within the row; hover the visible name for its complete text. On an unavailable row, hovering a clipped name shows the full name, while hovering the icon or the rest of the row shows the availability warning.
 
+![The four tracks in Snowdin Nights in their saved order](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/10-view-playlist-tracks.png)
+
 ## Configure playback
 
 Select a playlist and choose **Play selected list**. If you see a red star, check [the track source conflict](#stars-beside-playlist-names) first. This action remains available for an empty or currently unplayable playlist so you can still inspect its saved order, unavailable tracks, starting position, loop setting, and shuffle setting. The confirmation screen provides:
@@ -94,6 +92,8 @@ Select a playlist and choose **Play selected list**. If you see a red star, chec
 - **Start index** — a 1-based position; blank means track 1;
 - **Loop** — wraps the playlist at its ends;
 - **Shuffle** — randomizes playlist order and requires loop mode.
+
+![Playlist playback starting at track 2 with loop and shuffle enabled](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/11-shuffle-and-starting-track.png)
 
 The preview on the left clips track names at the inside of the selection frame. Hover a clipped name to read it in full, keeping custom names yellow. A visible scrollbar also limits the name's visible width when it overlaps the row; without a scrollbar, no extra scrollbar space is reserved.
 
@@ -115,12 +115,6 @@ A partially playable playlist remains supported. Unavailable entries stay visibl
 
 The screen updates this availability as its playback settings change. Command-based playlist playback has no button to disable, so an invalid attempt instead reports a red error in chat.
 
-<img width="854" height="480" alt="Playlist playback options and track preview" src="https://github.com/user-attachments/assets/365ded4d-b04d-44c3-a514-f9ed6b8599c4" />
-
-*Screenshot from an earlier version. Newer releases also provide shuffle controls.*
-
-<img width="854" height="480" alt="Now-playing feedback during playlist playback" src="https://github.com/user-attachments/assets/53eb65ab-4a58-45db-b686-c1282d1479f5" />
-
 ## Import and export
 
 Use the import and export icon buttons on the playlist-management screen. Export creates a mod-generated `.txt` transfer file containing playlist names, track order, and metadata. It includes both source groups, even when only one source is currently shown.
@@ -141,6 +135,8 @@ The operating-system file dialog requires fullscreen mode to be disabled.
 See [Configuration and Data Transfer](Configuration-and-Data-Transfer#playlist-transfer) for storage and safety notes.
 
 ## Playlist controls while playing
+
+![The now-playing toast and chat feedback for Dummy! in Battle Themes](https://raw.githubusercontent.com/wiki/8BitsOneByte/NewCustomMusicClientSidePlayer/images/1.6.2/12-now-playing.png)
 
 [Now Playing Toast → ON++](Configuration-and-Data-Transfer#now-playing-toast) shows the current playlist track at the upper right of the pause menu. The title changes with the current track and hides during manual pause or while the playlist has no current track.
 
