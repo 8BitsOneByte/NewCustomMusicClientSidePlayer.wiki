@@ -41,6 +41,17 @@ Commands identify existing playlists by their exact saved spelling in the curren
 
 Long playlist names are clipped at the row boundary without an ellipsis. Hover over the visible name to read the complete name, with matching search text still highlighted in green. A name that fits completely has no full-name tooltip.
 
+## Stars beside playlist names
+
+| What you see | What you can do |
+| --- | --- |
+| Orange star and italic name | The playlist contains data the player could not use directly. You can edit the list and play its valid tracks. A problem with the name or date alone can also cause this marker. |
+| Red star and italic name | The playlist specifies a different track source from the group it belongs to. Playback and track editing are disabled. Use the view arrow to inspect tracks using the group's source. **Rename** changes only the name. |
+
+A red star takes priority if both conditions apply. You can still move or delete a conflicting list. If you want to start over, back up your playlists first. Confirming **Re-create** clears the list and uses the source of the group that contains it.
+
+A missing resource pack can make a track unavailable even in an unmarked list. Try enabling the pack again before removing the track. For a **Failed to load** message, see [playlist recovery](Troubleshooting#my-playlists-are-read-only).
+
 ## Edit tracks
 
 The editor shows available tracks on the left and the saved playlist order on the right. The available tracks come from the editor's source.
@@ -60,7 +71,13 @@ Use the arrow regions on each track icon to add, remove, or reorder it. Hovering
 
 <img width="854" height="480" alt="Changing track order in the playlist editor" src="https://github.com/user-attachments/assets/271a288e-797b-46cd-99b5-b2552ee1fc5b" />
 
-Choose **Done** to save changed track contents. Saving changes or confirming a playlist rename reloads client resources, which stops an active mod playback session. Esc leaves the editor without saving its pending track edits.
+Choose **Done** to save the order. Confirming a rename also saves pending track edits. Press **Esc** in the editor to leave without saving. While a write is in progress, wait for it to finish before editing or leaving. If it fails, your edits stay on screen so you can retry.
+
+### Editing while music is playing
+
+Saving or renaming a playlist leaves the current queue playing. Start the saved playlist again to use the new order.
+
+For example, if **A → B → C** is playing in order and you remove **C** while listening to **B**, the current session will still play **C**. Next time you start the saved playlist, it will contain only **A** and **B**.
 
 The available OGG list uses the [single-track filename and path rules](SingleTrack-Mode#names-in-ogg-files-mode). The playlist on the right keeps your chosen order. Custom names are yellow on both sides, and visible search matches in the available list are green. The playlist-name search on the management screen also highlights matches in green.
 
@@ -72,7 +89,7 @@ This view and the playback preview use the playlist's source-specific names. Cus
 
 ## Configure playback
 
-Select a playlist and choose **Play Selected List**. This action remains available for an empty or currently unplayable playlist so you can still inspect its saved order, unavailable tracks, starting position, loop setting, and shuffle setting. The confirmation screen provides:
+Select a playlist and choose **Play selected list**. If you see a red star, check [the track source conflict](#stars-beside-playlist-names) first. This action remains available for an empty or currently unplayable playlist so you can still inspect its saved order, unavailable tracks, starting position, loop setting, and shuffle setting. The confirmation screen provides:
 
 - **Start index** — a 1-based position; blank means track 1;
 - **Loop** — wraps the playlist at its ends;
@@ -86,10 +103,10 @@ Tracks that are currently unavailable or unplayable are highlighted in previews 
 
 ### When Start Playing is unavailable
 
-Only the **Start Playing** action on the confirmation screen is disabled when the current playlist and settings cannot produce a playable track:
+On the playback screen, check the following if **Start Playing** is disabled.
 
-1. An empty playlist uses the existing empty-playlist message.
-2. An invalid starting index uses the existing starting-index error.
+1. If the playlist is empty, add a track in the editor.
+2. Enter a starting position from 1 through the last track number, or leave it blank.
 3. If the complete playlist has no currently playable sound, Start Playing is disabled in both loop modes and its tooltip reports that no playable sound was found.
 4. If loop mode is disabled and every playable track is before the selected starting position, Start Playing is disabled because no playable track remains between that position and the end.
 5. If loop mode is enabled, any playable track anywhere in the playlist is sufficient because playback can wrap around to an earlier position.
@@ -115,7 +132,7 @@ Import is previewed before data is written:
 - recoverable issues are grouped on a warning screen;
 - compatible playlists can still be imported;
 - conflicting names may be renamed automatically instead of overwriting the local playlist; only names in the same source conflict;
-- invalid track entries may be skipped while valid entries in the same playlist are kept.
+- repeated track IDs are reduced to their first valid occurrence. The player keeps recoverable invalid entries separately from playable tracks.
 
 Warning details are grouped by source; sources without warnings have no empty section. Confirming imports compatible playlists from both sources. Switch Track Source and reopen Playlist Mode to see lists imported into the other source.
 
@@ -130,6 +147,7 @@ See [Configuration and Data Transfer](Configuration-and-Data-Transfer#playlist-t
 - **Left Arrow** — previous playlist track
 - **Right Arrow** — next playlist track
 - **Y** — pause or resume
+- **Left Shift + Y** — stop playback and clear the queue
 - `/skip [offset]` — move by an exact number of tracks
 - `/skiprandom` — choose another random playable track
 - `/stopsong` — stop the current session
@@ -140,18 +158,11 @@ For command syntax, see [Commands and Keybinds](Commands-and-Keybinds#playlist-c
 
 ## Playback between worlds and servers
 
-Enable [Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu) to retain your session when disconnecting. The current track continues from its existing position, and a manually paused track stays paused.
+Press **Z** on the title screen and choose **Playlist Mode** to start a list without joining a world. The playlist advances in menus and follows your loop and shuffle settings.
 
-In stable 1.6.1, if the track finishes while you are in a game menu:
+[Keep Playing in Game Menu](Configuration-and-Data-Transfer#keep-playing-in-game-menu) controls what happens when you leave a world or server.
 
-- a playlist with more tracks remaining, or with Loop enabled, waits until you enter a world or join a server before playing the next track;
-- vanilla music waits while the mod session remains active, including manual pause and waiting between tracks; the MUSIC volume slider stays at your chosen value;
-- the final track of a non-looping playlist ends the session, allowing normal vanilla music scheduling to continue. A completed non-looping single track also ends its session.
+- **On** keeps the current track and queue. A manually paused track stays paused. When a playing track ends, the next one can start in the menu.
+- **Off** ends the session when you disconnect, even if you started it on the title screen.
 
-Playback shortcuts are available during normal gameplay. Enter a world again to use them.
-
-### Menu playback in 1.6.2-snapshot1
-
-Press **Z** on the title screen and choose **Playlist Mode** to start a list. The list follows its start position, loop and shuffle settings there. With **Keep Playing in Game Menu** enabled, leaving a world keeps the current track and queue, and the next track starts in the menu. With it disabled, leaving the world ends the session, even if you originally started it at the title screen.
-
-Use [menu hotkeys](Commands-and-Keybinds#menu-controls-in-162-snapshot1) to control a playing list from the title screen, pause menu or another screen. Outside a world, playback controls use notifications. Inside a world they use the usual chat or overlay feedback.
+Use [menu controls](Commands-and-Keybinds#menu-controls) to adjust playback while a screen is open. Outside a world, the player shows notifications for actions such as pausing and resuming.

@@ -1,6 +1,18 @@
 # Troubleshooting
 
-Start with the symptom you notice below. This guide covers stable **1.6.1** for **Minecraft 26.4**.
+This guide covers **1.6.2** for **Minecraft 26.4.x**.
+
+## Fabric says the mod requires Minecraft 26.4
+
+If you are running 26.4.1, check the mod version named in the Fabric message. Close Minecraft and replace the older player JAR in the active profile's `mods` folder with **1.6.2**. Keep only one copy of the player. Use Fabric Loader 0.20.1 or newer and Fabric API for your Minecraft version. See [Getting Started](Getting-Started#installation).
+
+## The arrow keys move focus instead of controlling music
+
+Press **Left Shift + Z** to enable [menu controls](Commands-and-Keybinds#menu-controls). Try **Up Arrow** to raise the volume. If you want the arrows back for navigation, press **Left Shift + Z** again. If you changed the default keys, check **Toggle Mod Hotkeys in Menu** in Minecraft's key bindings.
+
+## Music stops when I leave a world
+
+Open **Mod Configs**, enable **Keep Playing in Game Menu** and choose **Apply** before leaving. The separate **Use Mod Hotkeys in Menu** option controls which keys work on an open screen.
 
 ## No tracks appear
 
@@ -25,11 +37,11 @@ If the data is still missing, keep the live files, migration archives, and any p
 
 ## A selected track is silent or will not start
 
-1. Enter a world before starting a new session.
+1. Check whether playback is paused. You can start a new session from the title screen with **Z**.
 2. Raise Minecraft's **Master Volume** and the mod's **Playback Volume**. Use **Up Arrow** with screens closed, or change Playback Volume in Mod Configs and choose **Apply**.
 3. Check that the ID belongs to the selected Track Source. An event ID such as `example:song` and a file ID such as `example:sounds/song.ogg` select different resources.
 4. Check that the supplying pack is enabled. After editing a pack, reload resources and select the track again.
-5. Try the complete resource ID with `/playtrack "namespace:path"` in the matching source to rule out an ambiguous display name.
+5. In a world, try the complete resource ID with `/playtrack "namespace:path"` in the matching source to rule out an ambiguous display name.
 6. Check the client log for an audio-loading error if the entry still cannot play. A listed file must also contain audio Minecraft can decode.
 
 Starting another mod session replaces the previous one. Resource reloads and closing the client stop mod playback.
@@ -78,6 +90,19 @@ Searches can match the original resource path or the displayed name, but only ma
 
 In the playlist editor, the search filters and highlights the available tracks on the left. The saved playlist on the right keeps its current contents and colors. A match beyond the clipped part of a name can be seen in its full-name tooltip; a match found only in the hidden resource path still does not color the displayed name.
 
+## My playlist has a star beside its name
+
+An **orange star** means the player found a problem with some of the saved data. Try viewing the list to see which tracks are available. A **red star** means the track sources disagree. You can inspect the list, but you cannot play it or edit its tracks. See [stars beside playlist names](Playlist-Mode#stars-beside-playlist-names).
+
+## My playlists are read-only
+
+If **Problem Reading Playlists** appears, check which source group it names. Left-click the path to open its location or right-click to copy it.
+
+- If the message gives a **backup path**, the affected group has been rebuilt empty. The backup in `recovery/` contains the entire original playlist file. Keep it if you want to recover entries.
+- If the message gives the **original file path**, recovery could not finish. Your original file is still in place. The affected group shows **(Failed to load)**. You can browse and play intact lists, but changes and imports are blocked for both sources.
+
+Check free disk space and write permissions, then reopen **Playlist Mode** to retry. Before repairing or replacing files yourself, close Minecraft and copy the entire [mod data folder](Configuration-and-Data-Transfer#local-data-files) somewhere safe.
+
 ## A playlist has dark rows or Start Playing is disabled
 
 Hover an affected row or **Start Playing** to read its tooltip. Then check:
@@ -93,15 +118,15 @@ Unavailable entries remain saved and are skipped during playback where possible.
 
 ## I cannot switch to the previous or next track
 
-Check that you are playing a playlist, then close any open screen before using the Left/Right Arrow keys.
+Check that you are playing a playlist. With a screen open, enable [menu controls](Commands-and-Keybinds#menu-controls) or return to gameplay before using the Left and Right Arrow keys.
 
 Non-looping playlists do not wrap at their ends. Enable Loop if you want circular navigation. Shuffle also requires Loop. If navigation cannot find a playable track, check the playlist's unavailable rows and enabled packs.
 
 ## Music keeps playing when I pause the game
 
-Pausing Minecraft lets the current mod track continue. If it finishes while the game is paused, the playlist waits for the game to resume before advancing.
+Opening the pause menu lets the music continue. A playlist can advance to the next track while the menu is open.
 
-Use **Y** during gameplay or `/pause` to apply the mod's own pause state. `/resume` resumes a session paused by the mod. For playback after disconnecting, see [Playback between worlds and servers](Playlist-Mode#playback-between-worlds-and-servers).
+Use **Y** during gameplay or with menu hotkeys enabled. In a world, you can also use `/pause`. `/resume` resumes a session paused by the mod. For playback after disconnecting, see [Playback between worlds and servers](Playlist-Mode#playback-between-worlds-and-servers).
 
 ## Wind or other game sounds keep playing
 
@@ -138,15 +163,17 @@ Playlist and name warnings are grouped by source. A heading appears only if that
 
 Playlist names that already exist in the same source can receive numeric suffixes. A same-named playlist in the other source does not cause a collision. Track-name replacements apply to the matching source only.
 
-If the error says the file version is unsupported, check which mod version exported it. Version 1.5.2 exports playlists in format version 3 and custom names in format version 2. Use a compatible mod version to import them; changing the version number by hand does not convert the data.
+If the error says the file version is unsupported, check which mod version exported it. Version 1.6.2 exports playlists in format version 3 and custom names in format version 2. Use a compatible mod version to import them; changing the version number by hand does not convert the data.
 
 See [Configuration and Data Transfer](Configuration-and-Data-Transfer) for supported transfer behavior.
 
 ## I cannot save or import my data
 
+If saving or renaming a playlist fails, keep the editor open while you check free space and write permissions. Your pending edits are still there. Retry the save before closing the editor.
+
 Keep the original files and migration archives. Close Minecraft and back up `config/newcustommusicclientsideplayer/` before making changes outside the game.
 
-Check that the game directory is writable, the disk has space, and another program is not locking or editing the file. An externally changed live file can cause a save to be rejected rather than overwrite that change. Close any external editor and restart Minecraft to reload the saved data before retrying.
+Check that the game directory is writable, the disk has space, and another program is not locking or editing the file. Avoid editing the same playlist in another program while the game editor is open. A save can overwrite changes made since you opened the playlist.
 
 If migration still fails, retain both the live file and its `.migrated` or `.v2.migrated` archive for diagnosis. Do not replace an unreadable file with an empty one or remove an archive just to bypass an error. Include the client log and exact screen message in a bug report.
 
@@ -154,7 +181,7 @@ If migration still fails, retain both the live file and its `.migrated` or `.v2.
 
 Choose **Apply** after changing settings or importing a configuration. The screen keeps changes as a draft until Apply saves them successfully. Track Source changes affect newly opened browsers and later commands; return to the main mod menu and reopen the browser if it still shows the old source.
 
-Back or Esc opens an unapplied-changes warning when there are pending edits. **Keep Editing** returns to the same draft; **Discard Changes** leaves without applying it. Esc cannot discard during the first three seconds on the warning screen. After the countdown, Esc discards directly.
+Back or Esc opens an unapplied-changes warning when there are pending edits. **Keep Editing** returns to the same draft; **Discard Changes** leaves without applying it. Esc can discard after three seconds. If a shortcut changes the list, [the countdown restarts](Configuration-and-Data-Transfer#when-a-shortcut-changes-the-warning) while any edits remain.
 
 After applying once and making more edits, discarding keeps the last successfully applied settings. Imported settings and Reset to Defaults also need Apply.
 

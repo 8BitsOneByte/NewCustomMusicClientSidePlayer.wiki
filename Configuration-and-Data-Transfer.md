@@ -10,6 +10,7 @@ Open the mod menu with **Z**, choose **Mod Configs**, and adjust the settings fo
 | Now Playing Toast | On | Shows a temporary song-start toast; also offers ON++ for a persistent pause-menu title |
 | Playback Feedback | Chat | Chooses Chat, Overlay, or Off for textual playback feedback |
 | Playback Volume | 100% | Controls the volume of playback managed by this mod |
+| Use Mod Hotkeys in Menu | Off | Enables playback shortcuts while a screen is open |
 | Keep Playing in Game Menu | Off | Preserves the current music session when disconnecting from a world or server |
 | Track Source | Ogg Files on a new installation; Sound Events for existing data | Chooses which tracks and playlists newly opened screens and later commands use |
 
@@ -48,21 +49,16 @@ For an immediate command-based change, use [Track source commands](Commands-and-
 
 ## Keep Playing in Game Menu
 
-To keep music playing while switching worlds or servers:
+To keep listening when you disconnect, press **Z**, open **Mod Configs**, turn **Keep Playing in Game Menu** on and choose **Apply**. Your current track, playlist progress and manual pause state carry over. A playlist can [advance in the menu](Playlist-Mode#playback-between-worlds-and-servers).
 
-1. Enter a world, press **Z**, and open **Mod Configs**.
-2. Turn **Keep Playing in Game Menu** ON and choose **Apply**.
-3. Start a track or playlist, then disconnect from the world or server.
+With this setting off, leaving a world ends the session. You can start music from the title screen with either setting.
 
-ON preserves the current session, including its playback position, manual-pause state, and playlist progress. OFF ends the session when you disconnect. Existing configurations receive OFF for this setting.
+## Use Mod Hotkeys in Menu
 
-In stable 1.6.1, automatic playlist advancement waits while you are in the game menus and resumes after you enter a world or join a server. See [Playlist Mode](Playlist-Mode#playback-between-worlds-and-servers) for what happens when the current track finishes.
+Turn this on to use the arrow keys, **Y** and **Left Shift + Y** on screens such as the pause menu. See [menu controls](Commands-and-Keybinds#menu-controls).
 
-### Menu playback and hotkeys in 1.6.2-snapshot1
-
-Press **Z** on the title screen to start playback. **Keep Playing in Game Menu** determines whether the session survives leaving a world. A retained playlist advances to its next track while you are still in the menu.
-
-**Use Mod Hotkeys in Menu** defaults to OFF. Change it in **Mod Configs** and choose **Apply**, or press **Left Shift + Z** on an open screen to change it immediately. If you discard later edits, the configuration returns to the latest applied values, including changes made by shortcut. See [menu controls](Commands-and-Keybinds#menu-controls-in-162-snapshot1).
+- In **Mod Configs**, change the setting and choose **Apply**.
+- For an immediate change, press **Left Shift + Z** with a screen open. The shortcut saves the new setting even if you are still editing other options.
 
 ## Unapplied changes
 
@@ -76,13 +72,19 @@ When the configuration draft differs from the applied settings, **Back** or Esc 
 
 Leaving a clean configuration screen does not show this warning. After a successful Apply, later edits are compared with that latest applied state. Discarding them keeps the settings you last applied; imported settings and Reset to Defaults also remain drafts until applied.
 
+### When a shortcut changes the warning
+
+A shortcut updates the saved value. An option you have already edited keeps its draft value. For example, if you move the volume slider from 60% to 65% and press **Down Arrow** in the warning with menu hotkeys enabled, the warning now shows **55% → 65%**. **Keep Editing** keeps 65% on the slider. **Discard Changes** leaves the volume at 55%.
+
+If a shortcut makes a saved value match your draft, that row disappears. When the last difference disappears, you return to the editor. If the list or its values change and any edits remain, the three-second Esc countdown restarts.
+
 ## Playback Volume
 
 The **Playback Volume** setting accepts whole percentages from 0% to 100%:
 
 - the Up and Down Arrow shortcuts continue to change volume by 5 percentage points;
 - shortcut changes clamp at 0% and 100%; for example, increasing 98% changes it to 100%, and only the next increase reports that maximum volume has already been reached;
-- playback shortcuts are applied only during normal gameplay, not while a Minecraft screen is open.
+- to use those shortcuts with a screen open, enable [Use Mod Hotkeys in Menu](#use-mod-hotkeys-in-menu).
 
 Changing the setting on the configuration screen edits the draft. Choose **Apply** to save it and update active playback. Shortcut changes update and save the applied configuration directly.
 
@@ -90,7 +92,7 @@ Changing the setting on the configuration screen edits the draft. Choose **Apply
 
 Mod playback uses Minecraft's **Master Volume** together with the mod's **Playback Volume**. The MUSIC slider controls vanilla music rather than this mod's tracks, and keeps the value you set.
 
-Vanilla music waits while a mod session is active, including manual pause or a retained playlist waiting for world entry. Stopping or completing the mod session lets normal vanilla music scheduling continue.
+Vanilla music waits while a mod session is active, including during manual pause and between playlist tracks. Stopping or completing the mod session lets normal vanilla music scheduling continue.
 
 ## Configuration transfer
 
@@ -114,7 +116,7 @@ Playlist import and export controls are on the Playlist Mode screen.
 - Import validates the entire transfer document before changing local data.
 - Recoverable problems are grouped on a warning screen before import.
 - Name collisions can be resolved by automatically renaming imported playlists. Names are compared only within the same source, using exact letter case; `Chill` and `chill` remain different names.
-- Malformed track entries can be skipped while compatible tracks and playlists continue to import.
+- The first valid occurrence of a track ID determines its position. Recoverable invalid entries are kept separately. See [stars beside playlist names](Playlist-Mode#stars-beside-playlist-names).
 - An unrecoverable file error or a file with no importable playlist stops without replacing local data.
 
 Warning details appear under **Ogg Files** and **Sound Events** headings. A source with no warnings has no empty heading. Both groups' compatible lists are included when you confirm; the other source's lists become visible after switching sources and reopening Playlist Mode.
@@ -159,6 +161,7 @@ The data files are:
 | --- | --- |
 | `config.json` | Mod settings, including playback volume |
 | `playlists.json` | Saved playlists, track order, and modification time; grouped by source |
+| `recovery/` | Backups of the complete playlist file made before a damaged source group is rebuilt |
 | `track_names.json` | Local custom names keyed by full resource ID; grouped by source |
 | `playback_volume.json.migrated` | Optional retired copy of the legacy volume file after a successful migration |
 

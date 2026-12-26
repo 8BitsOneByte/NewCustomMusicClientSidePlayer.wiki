@@ -1,25 +1,27 @@
 # Getting Started
 
-This guide covers **1.6.1** for **Minecraft 26.4**. The mod runs entirely on the client; a server does not need to install it.
+This guide covers **1.6.2** for **Minecraft 26.4.x**. Only the player needs to install the mod.
 
 ## Requirements
 
-- Minecraft 26.4
+- Minecraft 26.4.x (tested on 26.4 and 26.4.1)
 - Java 25 or newer
 - Fabric Loader 0.20.1 or newer
-- Fabric API for Minecraft 26.4
-- New Custom Music Client Side Player 1.6.1
-- A resource pack with registered sound events, or OGG files for **Ogg Files** mode
+- Fabric API for your Minecraft version
+- New Custom Music Client Side Player 1.6.2
+
+You can try the player with vanilla music. To add your own music, enable a [resource pack](Resource-Pack-Guide).
 
 Use matching versions from the [Modrinth versions page](https://modrinth.com/mod/new-custom-music-client-side-player/versions). A file for a different Minecraft version may not load.
 
 ## Installation
 
-1. Install the Fabric Loader profile for Minecraft 26.4.
-2. Place Fabric API and this mod in the profile's `mods` folder.
+1. Install the Fabric Loader profile for your Minecraft version.
+2. Place Fabric API and the 1.6.2 JAR in that profile's `mods` folder. Move any older copy of the player out of the folder.
 3. Start Minecraft with that Fabric profile.
-4. Open **Options → Resource Packs** and enable the music resource pack you want to use.
-5. In stable 1.6.1, enter a world to start a music session. In **1.6.2-snapshot1 (Alpha)**, you can also press **Z** on the title screen.
+4. If you have a music pack, enable it under **Options → Resource Packs**.
+5. Press **Z** on the title screen. Choose **SingleTrack Mode**, select the **minecraft** namespace and search for a track such as `floating_trees` in **Ogg Files** mode.
+6. Select the track, choose **Play Selected Track**, then choose **Start Playing**.
 
 If your pack does not appear in the player, see [Resource Pack Guide](Resource-Pack-Guide) and [Troubleshooting](Troubleshooting).
 
@@ -27,7 +29,7 @@ If your pack does not appear in the player, see [Resource Pack Guide](Resource-P
 
 Open **Options → Controls → Key Binds** and find the **New Custom Music Client Side Player** category. Every binding can be reassigned.
 
-The default key for the mod menu is **Z**. The arrow keys control volume and playlist navigation, and **Y** pauses or resumes playback. See [Commands and Keybinds](Commands-and-Keybinds#default-key-bindings) for the complete table.
+Press **Z** on the title screen or during gameplay. To control playback with a screen open, press **Left Shift + Z** once to enable [menu controls](Commands-and-Keybinds#menu-controls). Try **Y** to pause and resume, or **Left Shift + Y** to stop.
 
 <img width="854" height="480" alt="The mod key bindings in Minecraft's Controls menu" src="https://github.com/user-attachments/assets/b6aae9e6-74b4-48da-9582-8febefd695b8" />
 

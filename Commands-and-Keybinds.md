@@ -44,20 +44,20 @@ Arguments in angle brackets are required. Arguments in square brackets are optio
 
 | Default key | Action | Notes |
 | --- | --- | --- |
-| `Z` | Open Mod Menu | Opens the main screen and remembers the previous screen as its parent |
+| `Z` | Open Mod Menu | Opens the player from the title screen or during gameplay |
+| `Left Shift + Z` | Toggle Mod Hotkeys in Menu | Toggles playback shortcuts while a screen is open |
 | `Up Arrow` | Volume Up | Raises mod playback volume by 5 percentage points, up to 100% |
 | `Down Arrow` | Volume Down | Lowers mod playback volume by 5 percentage points, down to 0% |
 | `Left Arrow` | Previous Track | Playlist Mode only; wraps only when loop is enabled |
 | `Right Arrow` | Next Track | Playlist Mode only; wraps only when loop is enabled |
 | `Y` | Toggle Pause | Pauses an active session or resumes a session paused by the mod |
+| `Left Shift + Y` | Kill Session | Stops playback and clears the queue, even while paused |
 
-Change these under **Options → Controls → Key Binds → New Custom Music Client Side Player**.
+Change the bindings under **Options → Controls → Key Binds → New Custom Music Client Side Player**. For the Shift combinations, you can change the primary key.
 
-In stable 1.6.1, the Up and Down Arrow volume shortcuts change the applied volume only while no Minecraft screen is open. They continue to use 5-percentage-point steps even though Mod Configurations supports every whole percentage from 0% to 100%.
+## Menu controls
 
-## Menu controls in 1.6.2-snapshot1
-
-Press **Z** on the title screen to open the player. Press **Left Shift + Z** on any open screen to toggle **Use Mod Hotkeys in Menu**. The notification shows a structure void when enabled and a barrier when disabled. The disabled notification shows your current binding for turning it back on.
+Press **Left Shift + Z** with a screen open to toggle **Use Mod Hotkeys in Menu**. Menu hotkeys are off by default. The shortcut saves your choice immediately. The notification shows a structure void when enabled and a barrier when disabled. The disabled notification shows your current binding for turning it back on.
 
 | Default key | With menu hotkeys enabled |
 | --- | --- |
@@ -66,7 +66,7 @@ Press **Z** on the title screen to open the player. Press **Left Shift + Z** on 
 | **Y** | Pause or resume the current session |
 | **Left Shift + Y** | **Kill Session** ends playback and clears the queue, including while paused |
 
-**Tab** still moves focus. With menu hotkeys disabled, the arrow keys navigate as usual. During gameplay with no screen open, the playback shortcuts work with either setting. You can reassign the primary key for each Shift shortcut in Controls.
+**Tab** still moves focus. If you need the arrow keys to navigate a screen or edit text, press **Left Shift + Z** again. The playback keys work during normal gameplay with either setting. The **Key Binds** screen accepts the next key normally while you are assigning a binding.
 
 **Kill Session**, `/stopsong` and `/cstopsound` report **Session killed!** in both chat and the overlay in a world. Outside a world, the shortcut shows a command block minecart notification. When a track or a non-looping playlist finishes naturally, the message is **Session stopped.**
 
